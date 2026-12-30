@@ -1,0 +1,14 @@
+.gradle/
+.kotlin/
+.idea/
+.models/
+build/
+local.properties
+*.apk
+*.aab
+*.jks
+*.keystore
+# Never commit patient data
+*backup*.json
+Perio *.pdf
+Perio *.xlsx
