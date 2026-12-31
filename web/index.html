@@ -247,7 +247,7 @@ class Session{
   run(k,conf,force){const before=this.snap(),r=new Run(this,k);try{r.go()}catch(e){this.restore(before);if(!(e instanceof Unclear))throw e;return this.done("ERROR",e.message)}
     const say=r.said.map(s=>s.where==""?s.text:s.text==""?s.where:`${s.where}: ${s.text}`).join(". "),brief=r.said.map(s=>s.text==""?s.where:s.text).join(". ");
     if(!force&&(r.doubt||conf<this.opt.minConf)){this.restore(before);this.pending=k;return this.done("ASK",`${say}.${r.doubt?" "+r.doubt:""} Yes or no?`)}
-    this.push(before);return r.ended?this.done("OK",say+". End of chart",brief+". End of chart"):this.done("OK",say,brief)}
+    this.push(before);const more=r.group&&this.slot?`. ${3-this.slot} more`:"";if(more)return this.done("OK",say+more,brief+more);return r.ended?this.done("OK",say+". End of chart",brief+". End of chart"):this.done("OK",say,brief)}
   tokens(text){const raw=text.toLowerCase().replace(/[,.;:!?]+(?=\s|$)/g," ").replace(/(?<=\d)[-–/](?=\d)/g," ").replace(/-(?=\d)/g,"minus ").trim().split(/\s+/).filter(Boolean);
     if(raw.every(w=>w=="[unk]"))return[];const out=[];
     for(const w of raw){if(w=="[unk]")throw new Unclear("Part of that was unclear. Say it again.");if(/^[0-9]+$/.test(w)){this.digits(w,out);continue}

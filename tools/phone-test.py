@@ -9,6 +9,7 @@ apk, out = sys.argv[1], pathlib.Path(sys.argv[2]); out.mkdir(exist_ok=True)
 sdk = pathlib.Path(os.environ["ANDROID_HOME"]); APP = "com.periovoice.ai"
 os.environ["ANDROID_AVD_HOME"] = str(pathlib.Path.home() / ".android/avd"); pathlib.Path(os.environ["ANDROID_AVD_HOME"]).mkdir(parents=True, exist_ok=True)
 log = open(out / "steps.txt", "w")
+failed = []
 def note(*a): print(*a, flush=True); print(*a, file=log, flush=True)
 def run(*a, **k): return subprocess.run([str(x) for x in a], capture_output=True, text=True, errors="replace", **k)
 def adb(*a, **k): return run(sdk / "platform-tools/adb", *a, **k)
@@ -38,7 +39,7 @@ def tap(text, last=False):
             a, b, c, d = map(int, re.findall(r"\d+", (hit[-1] if last else hit[0]).get("bounds"))); sh(f"input tap {(a + c) // 2} {(b + d) // 2}"); time.sleep(0.8); return True
         if turn > 1: sh("input swipe 540 1800 540 900 250")
         time.sleep(0.7)
-    note("!! not found:", text); return False
+    note("!! not found:", text); failed.append(text); return False
 def words(): return " | ".join(n.get("text") for n in nodes() if n.get("text"))
 def shot(name):
     time.sleep(0.8); p = subprocess.run([str(sdk / "platform-tools/adb"), "exec-out", "screencap", "-p"], capture_output=True); (out / f"{name}.png").write_bytes(p.stdout)
@@ -58,7 +59,7 @@ for _ in range(20):
     if "Listening on this phone" in w or "could not" in w or "stopped" in w: break
     time.sleep(1.5)
 note("mic:", w); shot("5-mic"); tap("Stop listening")
-tap("Tooth details"); shot("6-tooth"); tap("CANCEL"); tap("Cancel")
+tap("Tooth details"); shot("6-tooth"); tap("CANCEL")
 tap("Diagnosis"); time.sleep(1); note("diagnosis:", words()); shot("7-diagnosis")
 tap("Share PDF"); time.sleep(4); shot("8-share"); adb("pull", f"/data/data/{APP}/cache/share", out / "share"); sh("input keyevent 4"); time.sleep(1)
 tap("Settings"); shot("9-settings"); tap("Mint theme"); time.sleep(1); tap("Chart"); time.sleep(1); shot("10-mint")
@@ -68,4 +69,5 @@ head = sh(f"head -c 15 /data/data/{APP}/no_backup/charts.db | od -An -c"); note(
 crash = adb("logcat", "-d", "-b", "crash").stdout; (out / "crash.txt").write_text(crash); note("crashes:", crash.count("FATAL EXCEPTION") + crash.count("*** ***"))
 (out / "logcat.txt").write_text("\n".join(l for l in adb("logcat", "-d").stdout.splitlines() if "erioV" in l or "vosk" in l.lower() or "AndroidRuntime" in l or "VoskAPI" in l)[-60000:])
 emu.terminate()
-sys.exit(1 if APP in crash else 0)
+note("missing:", failed)
+sys.exit(1 if APP in crash or failed else 0)

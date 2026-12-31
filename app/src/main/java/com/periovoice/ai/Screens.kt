@@ -155,7 +155,7 @@ class SettingsScreen(private val a: MainActivity) {
 
     fun view(): View {
         fun options(f: () -> Unit) { f(); a.session?.let { p.apply(it.opt) } }
-        val themes = ui.grid(4, Skin.ALL.map { k -> ui.col(View(a).apply { background = android.graphics.drawable.GradientDrawable(android.graphics.drawable.GradientDrawable.Orientation.LEFT_RIGHT, intArrayOf(k.brand, k.brand, k.soft, k.soft)).apply { setCornerRadius(ui.dp(10).toFloat()) }; minimumHeight = ui.dp(46) }, ui.text(k.name, 14, bold = true).apply { gravity = Gravity.CENTER; setPadding(0, ui.dp(5), 0, 0) }).apply {
+        val themes = ui.grid(4, Skin.ALL.map { k -> ui.col(View(a).apply { background = android.graphics.drawable.GradientDrawable(android.graphics.drawable.GradientDrawable.Orientation.LEFT_RIGHT, intArrayOf(k.brand, k.brand, k.soft, k.soft)).apply { setCornerRadius(ui.dp(10).toFloat()) }; layoutParams = LinearLayout.LayoutParams(MATCH_PARENT, ui.dp(46)) }, ui.text(k.name, 14, bold = true).apply { gravity = Gravity.CENTER; setPadding(0, ui.dp(5), 0, 0) }).apply {
             val on = p.theme == k.id; background = ui.box(0xFFFFFFFF.toInt(), 14, if (on) k.brand else a.skin.line, if (on) 2.5 else 1); setPadding(ui.dp(5), ui.dp(5), ui.dp(5), ui.dp(7)); isSelected = on; isFocusable = true; contentDescription = "${k.name} theme"; setOnClickListener { p.theme = k.id; a.render() } } })
         val label = { s: String -> ui.text(s).apply { setPadding(0, ui.dp(12), 0, ui.dp(5)) } }
         return ui.page(ui.col(ui.text("Settings", 30, bold = true), ui.head("Theme"), themes, ui.head("Voice"),

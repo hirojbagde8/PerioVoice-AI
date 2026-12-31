@@ -47,7 +47,7 @@ class Ui(val c: Context, val k: Skin) {
         override fun onInitializeAccessibilityNodeInfo(host: View, info: android.view.accessibility.AccessibilityNodeInfo) { super.onInitializeAccessibilityNodeInfo(host, info); info.className = "android.widget.Button" }
     }
 
-    fun col(vararg v: View) = LinearLayout(c).apply { orientation = LinearLayout.VERTICAL; v.forEach { addView(it, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT)) } }
+    fun col(vararg v: View) = LinearLayout(c).apply { orientation = LinearLayout.VERTICAL; v.forEach { addView(it, it.layoutParams ?: LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT)) } }
     fun row(vararg v: View) = LinearLayout(c).apply { setGravity(Gravity.CENTER_VERTICAL); v.forEach { addView(it) } }
     fun gap(h: Number) = View(c).apply { layoutParams = LinearLayout.LayoutParams(MATCH_PARENT, dp(h)) }
 

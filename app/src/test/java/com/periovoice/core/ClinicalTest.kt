@@ -107,6 +107,11 @@ class ClinicalTest {
         s.hear("tooth two six palatal five two three"); assertEquals("palatal is swept back: distal first on the left", listOf(3, 2, 5), e.t(26).pd.toList().subList(3, 6))
     }
 
+    @Test fun partlyFilledSurfaceIsAnnounced() {
+        val s = VoiceSession(Exam("e", "p", "d"), VoiceOptions())
+        assertEquals("1 8 buccal: 4, 5. 1 more", s.hear("four five").say); assertEquals("1 8 buccal: 5", s.hear("five").say)
+    }
+
     @Test fun unclearSpeechChangesNothing() {
         val e = Exam("e", "p", "d"); val s = VoiceSession(e, VoiceOptions()); val was = e.toJson()
         for (u in listOf("three [unk] two", "tooth one nine", "three two hello", "mobility five", "tooth one three furcation two", "tooth five one")) assertEquals(u, Kind.ERROR, s.hear(u).kind)

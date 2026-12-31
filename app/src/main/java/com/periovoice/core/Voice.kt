@@ -204,6 +204,8 @@ class VoiceSession(val exam: Exam, val opt: VoiceOptions) {
             return done(Reply(Kind.ASK, "$say.${if (run.doubt != "") " " + run.doubt else ""} Yes or no?"))
         }
         push(before)
+        // Say when a surface is only partly filled: a dropped word would otherwise shift every later reading.
+        if (run.lastGroup != "" && slot > 0) return done(Reply(Kind.OK, "$say. ${3 - slot} more", "$brief. ${3 - slot} more"))
         if (run.ended) return done(Reply(Kind.OK, "$say. End of chart", "$brief. End of chart"))
         return done(Reply(Kind.OK, say, brief))
     }
@@ -240,7 +242,7 @@ class VoiceSession(val exam: Exam, val opt: VoiceOptions) {
         val said = ArrayList<Said>()
         var doubt = ""
         var ended = false
-        private var lastGroup = ""
+        var lastGroup = ""
 
         fun has(vararg t: String) = i < k.size && k[i] in t
         fun isNum(j: Int = i) = j < k.size && k[j][0] == '#'
