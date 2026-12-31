@@ -1,0 +1,13 @@
+sdk 0 
+avd 0 
+install Performing Streamed Install
+Success 
+first screen: HirojPerioChart AI | No patient | Choose or add one | Chart | Diagnosis | Patients | Settings | Patients | New patient | Search by name or ID | No patients yet. Add one to start charting, or look around with made-up readings. | Add a sample patient | HirojPerioChart AI, made by Dr Hiroj Siddharth Bagde
+keypad: HirojPerioChart AI | Sample patient | 2 Dec 2025, Re-evaluation | Chart | Diagnosis | Patients | Settings | ‹ | 17 | Upper right second molar | Buccal | Palatal | › | Distal | 3 | Rec 1 · CAL 4 | Bl | Pus | Pl | Middle | 2 | Rec 1 · CAL 3 | Bl | Pus | Pl | Mesial | 4 | Rec 1 · CAL 5 | Bl | Pus | Pl | Probe | 1 | 2 | 3 | 4 | 5 | 10 + | Rec. | 6 | 7 | 8 | 9 | 0 | Undo | Tap the mic and say the readings, or use the keypad. | Tooth details | Voice commands
+mic: HirojPerioChart AI | Sample patient | 2 Dec 2025, Re-evaluation | Chart | Diagnosis | Patients | Settings | ‹ | 17 | Upper right second molar | Buccal | Palatal | › | Distal | 3 | Rec 1 · CAL 4 | Bl | Pus | Pl | Middle | 2 | Rec 1 · CAL 3 | Bl | Pus | Pl | Mesial | 4 | Rec 1 · CAL 5 | Bl | Pus | Pl | Probe | 1 | 2 | 3 | 4 | 5 | 10 + | Rec. | 6 | 7 | 8 | 9 | 0 | Undo | Listening on this phone. Start with 17 buccal. | Tooth details | Voice commands
+diagnosis: HirojPerioChart AI | Sample patient | 2 Dec 2025, Re-evaluation | Chart | Diagnosis | Patients | Settings | Suggested, 2017 AAP/EFP classification | Periodontitis, generalised, Stage III, Grade B, currently unstable | 26 | Teeth | 19.9% | Bleeding | 20.5% | Plaque | 2.68 | Mean PD, mm | 3.27 | Mean CAL, mm | 36 | Sites 4 mm+ | 0 | Sites 6 mm+ | Why | Interdental CAL at 26 teeth, at least two of them non-adjacent. | Greatest interdental CAL 6 mm: severity of Stage III or IV. | Deepest probing depth 5 mm (Stage II complexity). | Furcation degree II or III at 2 teeth. | Vertical bone loss of 3 mm or more. | 1 tooth lost to periodontitis.
+after restart: HirojPerioChart AI | Sample patient | 2 Dec 2025, Re-evaluation | Chart | Diagnosis | Patients | Settings | ‹ | 17 | Upper right second molar | Buccal | Palatal | › | Distal | 3 | Rec 1 · CAL 4 | Bl | Pus | Pl | Middle | 2 | Rec 1 · CAL 3 | Bl | Pus | Pl | Mesial | 4 | Rec 1 · CAL 5 | Bl | Pus | Pl | Probe | 1 | 2 | 3 | 4 | 5 | 10 + | Rec. | 6 | 7 | 8 | 9 | 0 | Undo | Tap the mic and say the readings, or use the keypad. | Tooth details | Voice commands
+database starts with: 216   Z 036 340 036 340   (   u   > 241 256 315   K 016 210
+plain SQLite header: False
+crashes: 0
+missing: []

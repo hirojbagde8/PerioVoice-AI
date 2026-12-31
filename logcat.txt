@@ -1,0 +1,204 @@
+12-31 04:19:37.765   328   328 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+12-31 04:19:37.771   328   328 I AndroidRuntime: Using default boot image
+12-31 04:19:37.771   328   328 I AndroidRuntime: Leaving lock profiling enabled
+12-31 04:19:51.835   924   924 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 04:20:15.884  2383  2383 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-31 04:20:15.888  2383  2383 I AndroidRuntime: Using default boot image
+12-31 04:20:15.888  2383  2383 I AndroidRuntime: Leaving lock profiling enabled
+12-31 04:20:15.994  2383  2383 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 04:20:17.019  2383  2383 D AndroidRuntime: Shutting down VM
+12-31 04:20:25.074  2467  2467 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-31 04:20:25.079  2467  2467 I AndroidRuntime: Using default boot image
+12-31 04:20:25.079  2467  2467 I AndroidRuntime: Leaving lock profiling enabled
+12-31 04:20:25.183  2467  2467 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 04:20:26.200  2467  2467 D AndroidRuntime: Shutting down VM
+12-31 04:20:30.082  2499  2499 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-31 04:20:30.086  2499  2499 I AndroidRuntime: Using default boot image
+12-31 04:20:30.086  2499  2499 I AndroidRuntime: Leaving lock profiling enabled
+12-31 04:20:30.194  2499  2499 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 04:20:31.233  2499  2499 D AndroidRuntime: Shutting down VM
+12-31 04:20:35.637  2528  2528 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-31 04:20:35.641  2528  2528 I AndroidRuntime: Using default boot image
+12-31 04:20:35.641  2528  2528 I AndroidRuntime: Leaving lock profiling enabled
+12-31 04:20:35.743  2528  2528 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 04:20:36.782  2528  2528 D AndroidRuntime: Shutting down VM
+12-31 04:20:38.569  2553  2553 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-31 04:20:38.574  2553  2553 I AndroidRuntime: Using default boot image
+12-31 04:20:38.574  2553  2553 I AndroidRuntime: Leaving lock profiling enabled
+12-31 04:20:38.680  2553  2553 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 04:20:39.713  2553  2553 D AndroidRuntime: Shutting down VM
+12-31 04:20:41.494  2576  2576 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-31 04:20:41.499  2576  2576 I AndroidRuntime: Using default boot image
+12-31 04:20:41.499  2576  2576 I AndroidRuntime: Leaving lock profiling enabled
+12-31 04:20:41.606  2576  2576 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 04:20:42.641  2576  2576 D AndroidRuntime: Shutting down VM
+12-31 04:20:44.407  2599  2599 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-31 04:20:44.411  2599  2599 I AndroidRuntime: Using default boot image
+12-31 04:20:44.411  2599  2599 I AndroidRuntime: Leaving lock profiling enabled
+12-31 04:20:44.514  2599  2599 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 04:20:45.542  2599  2599 D AndroidRuntime: Shutting down VM
+12-31 04:20:47.628  2620  2620 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-31 04:20:47.633  2620  2620 I AndroidRuntime: Using default boot image
+12-31 04:20:47.633  2620  2620 I AndroidRuntime: Leaving lock profiling enabled
+12-31 04:20:47.737  2620  2620 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 04:20:48.774  2620  2620 D AndroidRuntime: Shutting down VM
+12-31 04:20:50.696  2645  2645 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-31 04:20:50.701  2645  2645 I AndroidRuntime: Using default boot image
+12-31 04:20:50.701  2645  2645 I AndroidRuntime: Leaving lock profiling enabled
+12-31 04:20:50.810  2645  2645 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 04:20:51.864  2645  2645 D AndroidRuntime: Shutting down VM
+12-31 04:20:53.812  2670  2670 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-31 04:20:53.817  2670  2670 I AndroidRuntime: Using default boot image
+12-31 04:20:53.817  2670  2670 I AndroidRuntime: Leaving lock profiling enabled
+12-31 04:20:53.847  2428  2668 I VoskAPI : ReadDataFiles():model.cc:213) Decoding params beam=10 max-active=3000 lattice-beam=2
+12-31 04:20:53.847  2428  2668 I VoskAPI : ReadDataFiles():model.cc:216) Silence phones 1:2:3:4:5:6:7:8:9:10
+12-31 04:20:53.909  2428  2668 I VoskAPI : RemoveOrphanNodes():nnet-nnet.cc:948) Removed 0 orphan nodes.
+12-31 04:20:53.909  2428  2668 I VoskAPI : RemoveOrphanComponents():nnet-nnet.cc:847) Removing 0 orphan components.
+12-31 04:20:53.923  2670  2670 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 04:20:54.022  2428  2668 I VoskAPI : ReadDataFiles():model.cc:249) Loading i-vector extractor from /storage/emulated/0/Android/data/com.periovoice.ai/files/speech/model-en-us/ivector/final.ie
+12-31 04:20:54.040  2428  2668 I VoskAPI : ComputeDerivedVars():ivector-extractor.cc:183) Computing derived variables for iVector extractor
+12-31 04:20:54.131  2428  2668 I VoskAPI : ComputeDerivedVars():ivector-extractor.cc:204) Done.
+12-31 04:20:54.132  2428  2668 I VoskAPI : ReadDataFiles():model.cc:285) Loading HCL and G from /storage/emulated/0/Android/data/com.periovoice.ai/files/speech/model-en-us/graph/HCLr.fst /storage/emulated/0/Android/data/com.periovoice.ai/files/speech/model-en-us/graph/Gr.fst
+12-31 04:20:54.382  2428  2668 I VoskAPI : ReadDataFiles():model.cc:311) Loading winfo /storage/emulated/0/Android/data/com.periovoice.ai/files/speech/model-en-us/graph/phones/word_boundary.int
+12-31 04:20:54.384  2428  2428 I VoskAPI : UpdateGrammarFst():recognizer.cc:287) ["pocket", "recession", "missing", "implant", "present", "next", "back", "previous", "skip", "undo", "wrong", "repeat", "correction", "yes", "no", "clear", "stop", "minus", "mobility", "width", "all", "buccal", "buckle", "facial", "cheek", "palate all", "palate", "lingual", "link will", "link while", "tongue", "bleeding", "pus", "separation", "plaque", "me zeal", "messy all", "distal", "distill", "middle", "all", "tooth", "number", "for occasion", "fork", "pocket", "recession", "missing", "implant", "present", "next", "back", "previous", "skip", "undo", "wrong", "repeat", "correction", "yes", "no", "clear", "stop", "minus", "mobility", "width", "all", "buccal", "buckle", "facial", "cheek", "palate all", "palate", "lingual", "link will", "link while", "tongue", "bleeding", "pus", "separation", "plaque", "me zeal", "messy all", "distal", "distill", "middle", "all", "tooth", "number", "for occasion", "fork", "zero", "one", "two", "three", "four", "five", "six", "seven", "ei
+12-31 04:20:54.385  2428  2428 I VoskAPI : Estimate():language_model.cc:142) Estimating language model with ngram-order=2, discount=0.5
+12-31 04:20:54.385  2428  2428 I VoskAPI : OutputToFst():language_model.cc:209) Created language model with 61 states and 567 arcs.
+12-31 04:20:55.544  2670  2670 D AndroidRuntime: Shutting down VM
+12-31 04:20:57.619  3212  3212 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-31 04:20:57.624  3212  3212 I AndroidRuntime: Using default boot image
+12-31 04:20:57.624  3212  3212 I AndroidRuntime: Leaving lock profiling enabled
+12-31 04:20:57.733  3212  3212 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 04:20:59.232  3212  3212 D AndroidRuntime: Shutting down VM
+12-31 04:21:01.415  3238  3238 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-31 04:21:01.422  3238  3238 I AndroidRuntime: Using default boot image
+12-31 04:21:01.423  3238  3238 I AndroidRuntime: Leaving lock profiling enabled
+12-31 04:21:01.659  3238  3238 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 04:21:02.917  3238  3238 D AndroidRuntime: Shutting down VM
+12-31 04:21:07.388  3267  3267 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-31 04:21:07.403  3267  3267 I AndroidRuntime: Using default boot image
+12-31 04:21:07.403  3267  3267 I AndroidRuntime: Leaving lock profiling enabled
+12-31 04:21:07.516  3267  3267 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 04:21:08.541  3267  3267 D AndroidRuntime: Shutting down VM
+12-31 04:21:10.301  3291  3291 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-31 04:21:10.306  3291  3291 I AndroidRuntime: Using default boot image
+12-31 04:21:10.306  3291  3291 I AndroidRuntime: Leaving lock profiling enabled
+12-31 04:21:10.413  3291  3291 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 04:21:11.445  3291  3291 D AndroidRuntime: Shutting down VM
+12-31 04:21:14.403  3317  3317 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-31 04:21:14.408  3317  3317 I AndroidRuntime: Using default boot image
+12-31 04:21:14.408  3317  3317 I AndroidRuntime: Leaving lock profiling enabled
+12-31 04:21:14.511  3317  3317 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 04:21:15.561  3317  3317 D AndroidRuntime: Shutting down VM
+12-31 04:21:17.633  3340  3340 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-31 04:21:17.638  3340  3340 I AndroidRuntime: Using default boot image
+12-31 04:21:17.638  3340  3340 I AndroidRuntime: Leaving lock profiling enabled
+12-31 04:21:17.744  3340  3340 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 04:21:18.809  3340  3340 D AndroidRuntime: Shutting down VM
+12-31 04:21:20.445  3358  3358 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-31 04:21:20.449  3358  3358 I AndroidRuntime: Using default boot image
+12-31 04:21:20.449  3358  3358 I AndroidRuntime: Leaving lock profiling enabled
+12-31 04:21:20.553  3358  3358 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 04:21:21.600  3358  3358 D AndroidRuntime: Shutting down VM
+12-31 04:21:23.237  3376  3376 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-31 04:21:23.241  3376  3376 I AndroidRuntime: Using default boot image
+12-31 04:21:23.241  3376  3376 I AndroidRuntime: Leaving lock profiling enabled
+12-31 04:21:23.343  3376  3376 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 04:21:24.383  3376  3376 D AndroidRuntime: Shutting down VM
+12-31 04:21:26.482  3399  3399 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-31 04:21:26.487  3399  3399 I AndroidRuntime: Using default boot image
+12-31 04:21:26.487  3399  3399 I AndroidRuntime: Leaving lock profiling enabled
+12-31 04:21:26.593  3399  3399 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 04:21:27.633  3399  3399 D AndroidRuntime: Shutting down VM
+12-31 04:21:29.724  3422  3422 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-31 04:21:29.729  3422  3422 I AndroidRuntime: Using default boot image
+12-31 04:21:29.729  3422  3422 I AndroidRuntime: Leaving lock profiling enabled
+12-31 04:21:29.835  3422  3422 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 04:21:30.892  3422  3422 D AndroidRuntime: Shutting down VM
+12-31 04:21:33.054  3445  3445 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-31 04:21:33.059  3445  3445 I AndroidRuntime: Using default boot image
+12-31 04:21:33.060  3445  3445 I AndroidRuntime: Leaving lock profiling enabled
+12-31 04:21:33.313  3445  3445 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 04:21:34.447  3445  3445 D AndroidRuntime: Shutting down VM
+12-31 04:21:42.382  3520  3520 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-31 04:21:42.386  3520  3520 I AndroidRuntime: Using default boot image
+12-31 04:21:42.386  3520  3520 I AndroidRuntime: Leaving lock profiling enabled
+12-31 04:21:42.487  3520  3520 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 04:21:43.524  3520  3520 D AndroidRuntime: Shutting down VM
+12-31 04:21:46.729  3550  3550 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-31 04:21:46.733  3550  3550 I AndroidRuntime: Using default boot image
+12-31 04:21:46.733  3550  3550 I AndroidRuntime: Leaving lock profiling enabled
+12-31 04:21:46.838  3550  3550 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 04:21:47.888  3550  3550 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@7f70f; boundsInParent: Rect(0, 0 - 992, 51); boundsInScreen: Rect(44, 5478 - 1036, 2208); boundsInWindow: Rect(44, 5478 - 1036, 2208); packageName: com.periovoice.ai; className: android.widget.TextView; text: Creator of HirojPerioChart AI; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-31 04:21:47.890  3550  3550 I AccessibilityNodeInfoDumper: Built with Vosk (Apache 2.0), SQLCipher Community Edition (© Zetetic LLC, BSD licence), JNA (Apache 2.0) and Hanken Grotesk (SIL OFL).
+12-31 04:21:47.895  3550  3550 D AndroidRuntime: Shutting down VM
+12-31 04:21:51.767  3579  3579 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-31 04:21:51.772  3579  3579 I AndroidRuntime: Using default boot image
+12-31 04:21:51.772  3579  3579 I AndroidRuntime: Leaving lock profiling enabled
+12-31 04:21:51.877  3579  3579 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 04:21:52.918  3579  3579 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@9d796; boundsInParent: Rect(0, 0 - 992, 51); boundsInScreen: Rect(44, 5961 - 1036, 2208); boundsInWindow: Rect(44, 5961 - 1036, 2208); packageName: com.periovoice.ai; className: android.widget.TextView; text: Creator of HirojPerioChart AI; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-31 04:21:52.921  3579  3579 I AccessibilityNodeInfoDumper: Built with Vosk (Apache 2.0), SQLCipher Community Edition (© Zetetic LLC, BSD licence), JNA (Apache 2.0) and Hanken Grotesk (SIL OFL).
+12-31 04:21:52.927  3579  3579 D AndroidRuntime: Shutting down VM
+12-31 04:21:54.678  3604  3604 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-31 04:21:54.683  3604  3604 I AndroidRuntime: Using default boot image
+12-31 04:21:54.683  3604  3604 I AndroidRuntime: Leaving lock profiling enabled
+12-31 04:21:54.784  3604  3604 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 04:21:55.871  3604  3604 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@bb819; boundsInParent: Rect(0, 0 - 992, 51); boundsInScreen: Rect(44, 5961 - 1036, 2208); boundsInWindow: Rect(44, 5961 - 1036, 2208); packageName: com.periovoice.ai; className: android.widget.TextView; text: Creator of HirojPerioChart AI; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-31 04:21:55.873  3604  3604 I AccessibilityNodeInfoDumper: Built with Vosk (Apache 2.0), SQLCipher Community Edition (© Zetetic LLC, BSD licence), JNA (Apache 2.0) and Hanken Grotesk (SIL OFL).
+12-31 04:21:55.879  3604  3604 D AndroidRuntime: Shutting down VM
+12-31 04:21:58.831  3627  3627 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-31 04:21:58.836  3627  3627 I AndroidRuntime: Using default boot image
+12-31 04:21:58.836  3627  3627 I AndroidRuntime: Leaving lock profiling enabled
+12-31 04:21:58.938  3627  3627 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 04:21:59.975  3627  3627 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@d98a4; boundsInParent: Rect(0, 0 - 992, 51); boundsInScreen: Rect(44, 5961 - 1036, 2208); boundsInWindow: Rect(44, 5961 - 1036, 2208); packageName: com.periovoice.ai; className: android.widget.TextView; text: Creator of HirojPerioChart AI; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-31 04:21:59.977  3627  3627 I AccessibilityNodeInfoDumper: Built with Vosk (Apache 2.0), SQLCipher Community Edition (© Zetetic LLC, BSD licence), JNA (Apache 2.0) and Hanken Grotesk (SIL OFL).
+12-31 04:21:59.981  3627  3627 D AndroidRuntime: Shutting down VM
+12-31 04:22:03.909  3655  3655 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-31 04:22:03.916  3655  3655 I AndroidRuntime: Using default boot image
+12-31 04:22:03.916  3655  3655 I AndroidRuntime: Leaving lock profiling enabled
+12-31 04:22:04.018  3655  3655 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 04:22:05.058  3655  3655 D AndroidRuntime: Shutting down VM
+12-31 04:22:06.822  3681  3681 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-31 04:22:06.826  3681  3681 I AndroidRuntime: Using default boot image
+12-31 04:22:06.826  3681  3681 I AndroidRuntime: Leaving lock profiling enabled
+12-31 04:22:06.928  3681  3681 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 04:22:07.988  3681  3681 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@10d651; boundsInParent: Rect(0, 0 - 992, 51); boundsInScreen: Rect(44, 5961 - 1036, 2208); boundsInWindow: Rect(44, 5961 - 1036, 2208); packageName: com.periovoice.ai; className: android.widget.TextView; text: Creator of HirojPerioChart AI; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-31 04:22:07.990  3681  3681 I AccessibilityNodeInfoDumper: Built with Vosk (Apache 2.0), SQLCipher Community Edition (© Zetetic LLC, BSD licence), JNA (Apache 2.0) and Hanken Grotesk (SIL OFL).
+12-31 04:22:07.995  3681  3681 D AndroidRuntime: Shutting down VM
+12-31 04:22:11.156  3708  3708 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-31 04:22:11.161  3708  3708 I AndroidRuntime: Using default boot image
+12-31 04:22:11.161  3708  3708 I AndroidRuntime: Leaving lock profiling enabled
+12-31 04:22:11.262  3708  3708 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 04:22:12.294  3708  3708 D AndroidRuntime: Shutting down VM
+12-31 04:22:14.058  3733  3733 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-31 04:22:14.062  3733  3733 I AndroidRuntime: Using default boot image
+12-31 04:22:14.062  3733  3733 I AndroidRuntime: Leaving lock profiling enabled
+12-31 04:22:14.162  3733  3733 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 04:22:15.268  3733  3733 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@136ed5; boundsInParent: Rect(0, 0 - 992, 51); boundsInScreen: Rect(44, 5961 - 1036, 2208); boundsInWindow: Rect(44, 5961 - 1036, 2208); packageName: com.periovoice.ai; className: android.widget.TextView; text: Creator of HirojPerioChart AI; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-31 04:22:15.271  3733  3733 I AccessibilityNodeInfoDumper: Built with Vosk (Apache 2.0), SQLCipher Community Edition (© Zetetic LLC, BSD licence), JNA (Apache 2.0) and Hanken Grotesk (SIL OFL).
+12-31 04:22:15.276  3733  3733 D AndroidRuntime: Shutting down VM
+12-31 04:22:17.030  3756  3756 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-31 04:22:17.034  3756  3756 I AndroidRuntime: Using default boot image
+12-31 04:22:17.034  3756  3756 I AndroidRuntime: Leaving lock profiling enabled
+12-31 04:22:17.135  3756  3756 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 04:22:18.213  3756  3756 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@154f5e; boundsInParent: Rect(0, 0 - 992, 51); boundsInScreen: Rect(44, 5961 - 1036, 2208); boundsInWindow: Rect(44, 5961 - 1036, 2208); packageName: com.periovoice.ai; className: android.widget.TextView; text: Creator of HirojPerioChart AI; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-31 04:22:18.215  3756  3756 I AccessibilityNodeInfoDumper: Built with Vosk (Apache 2.0), SQLCipher Community Edition (© Zetetic LLC, BSD licence), JNA (Apache 2.0) and Hanken Grotesk (SIL OFL).
+12-31 04:22:18.218  3756  3756 D AndroidRuntime: Shutting down VM
+12-31 04:22:21.316  3784  3784 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-31 04:22:21.320  3784  3784 I AndroidRuntime: Using default boot image
+12-31 04:22:21.321  3784  3784 I AndroidRuntime: Leaving lock profiling enabled
+12-31 04:22:21.423  3784  3784 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 04:22:22.459  3784  3784 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@172fed; boundsInParent: Rect(0, 0 - 992, 51); boundsInScreen: Rect(44, 5961 - 1036, 2208); boundsInWindow: Rect(44, 5961 - 1036, 2208); packageName: com.periovoice.ai; className: android.widget.TextView; text: Creator of HirojPerioChart AI; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-31 04:22:22.467  3784  3784 I AccessibilityNodeInfoDumper: Built with Vosk (Apache 2.0), SQLCipher Community Edition (© Zetetic LLC, BSD licence), JNA (Apache 2.0) and Hanken Grotesk (SIL OFL).
+12-31 04:22:22.470  3784  3784 D AndroidRuntime: Shutting down VM
+12-31 04:22:25.398  3808  3808 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-31 04:22:25.403  3808  3808 I AndroidRuntime: Using default boot image
+12-31 04:22:25.403  3808  3808 I AndroidRuntime: Leaving lock profiling enabled
+12-31 04:22:25.508  3808  3808 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 04:22:26.539  3808  3808 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@18f26a; boundsInParent: Rect(0, 0 - 992, 51); boundsInScreen: Rect(44, 5478 - 1036, 2208); boundsInWindow: Rect(44, 5478 - 1036, 2208); packageName: com.periovoice.ai; className: android.widget.TextView; text: Creator of HirojPerioChart AI; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-31 04:22:26.542  3808  3808 I AccessibilityNodeInfoDumper: Built with Vosk (Apache 2.0), SQLCipher Community Edition (© Zetetic LLC, BSD licence), JNA (Apache 2.0) and Hanken Grotesk (SIL OFL).
+12-31 04:22:26.544  3808  3808 D AndroidRuntime: Shutting down VM
+12-31 04:22:36.135  3878  3878 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-31 04:22:36.140  3878  3878 I AndroidRuntime: Using default boot image
+12-31 04:22:36.140  3878  3878 I AndroidRuntime: Leaving lock profiling enabled
+12-31 04:22:36.241  3878  3878 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 04:22:37.286  3878  3878 D AndroidRuntime: Shutting down VM

@@ -1,0 +1,7 @@
+US voice slt: 44 of 44 []
+US voice rms: 44 of 44 []
+Indian voice axb: 40 of 44 ['two four three -> two five three', 'four six five -> five six five', 'four six seven -> five six seven', 'pus distal -> distill']
+Indian voice aup: 43 of 44 ['clear bleeding -> zeal bleeding']
+Indian voice gka: 44 of 44 []
+Indian voice ksp: 39 of 44 ['three two four -> three two five', 'two seven four -> two seven five', 'tooth two seven five three six -> two two seven five three six', 'width four -> width five', 'correction mesial four -> correction me zeal five']
+Understood 254 of 264 (96%)
