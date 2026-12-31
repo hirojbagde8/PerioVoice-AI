@@ -1,15 +1,21 @@
 package com.periovoice.ai
 
+import android.content.res.ColorStateList
+import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.InsetDrawable
+import android.graphics.drawable.LayerDrawable
 import android.text.InputType
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import android.widget.EditText
+import android.widget.SeekBar
 import android.widget.LinearLayout
 import android.widget.TextView
 import com.periovoice.core.Backup
 import com.periovoice.core.Classifier
+import com.periovoice.core.MAKER
 import com.periovoice.core.NONE
 import com.periovoice.core.Patient
 import com.periovoice.core.Report
@@ -29,7 +35,7 @@ class PatientsScreen(private val a: MainActivity) {
         val top = ui.row(ui.text("Patients", 30, bold = true)).apply { (getChildAt(0).layoutParams as LinearLayout.LayoutParams).apply { width = 0; weight = 1f }; addView(ui.button("New patient") { edit(null) }) }
         val search = ui.input("", "Search by name or ID") { query = it; fill() }
         fill()
-        return ui.page(ui.col(top, ui.gap(12), search, ui.gap(8), list))
+        return ui.page(ui.col(top, ui.gap(12), search, ui.gap(8), list, ui.note("HirojPerioChart AI, made by $MAKER").apply { setPadding(0, ui.dp(28), 0, 0) }))
     }
 
     private fun fill() {
@@ -142,7 +148,7 @@ class SummaryScreen(private val a: MainActivity) {
     private fun file(pdf: Boolean, share: Boolean) {
         a.flush(); val p = a.patient ?: return
         try {
-            val data = if (pdf) Documents.pdf(p, e, a.store.before(e), a.prefs.clinic, a.prefs.universal, a.skin) else Documents.xlsx(p, e, a.prefs.universal)
+            val data = if (pdf) Documents.pdf(p, e, a.store.before(e), a.prefs.clinic, a.prefs.universal, a.paper) else Documents.xlsx(p, e, a.prefs.universal)
             val name = Documents.name(p, e, if (pdf) "pdf" else "xlsx"); val type = if (pdf) Documents.PDF else Documents.XLSX
             if (share) Documents.share(a, name, type, data) else a.saveAs(name, type, data)
         } catch (x: Exception) { a.toast("The report could not be made: ${x.message}") }
@@ -153,10 +159,33 @@ class SettingsScreen(private val a: MainActivity) {
     private val ui = a.ui
     private val p = a.prefs
 
-    fun view(): View {
+    private fun split(x: Int, y: Int) = LayerDrawable(arrayOf(ui.box(y, 10), InsetDrawable(ui.box(x, 10), 0, 0, ui.dp(28), 0)))
+
+    /** Redraws in the new colours and stays at the same place on the page. */
+    private fun again() { val y = scroll?.scrollY ?: 0; a.render(y) }
+    private var scroll: android.widget.ScrollView? = null
+
+    fun view(from: Int = 0): View {
         fun options(f: () -> Unit) { f(); a.session?.let { p.apply(it.opt) } }
-        val themes = ui.grid(4, Skin.ALL.map { k -> ui.col(View(a).apply { background = android.graphics.drawable.GradientDrawable(android.graphics.drawable.GradientDrawable.Orientation.LEFT_RIGHT, intArrayOf(k.brand, k.brand, k.soft, k.soft)).apply { setCornerRadius(ui.dp(10).toFloat()) }; layoutParams = LinearLayout.LayoutParams(MATCH_PARENT, ui.dp(46)) }, ui.text(k.name, 14, bold = true).apply { gravity = Gravity.CENTER; setPadding(0, ui.dp(5), 0, 0) }).apply {
-            val on = p.theme == k.id; background = ui.box(0xFFFFFFFF.toInt(), 14, if (on) k.brand else a.skin.line, if (on) 2.5 else 1); setPadding(ui.dp(5), ui.dp(5), ui.dp(5), ui.dp(7)); isSelected = on; isFocusable = true; contentDescription = "${k.name} theme"; setOnClickListener { p.theme = k.id; a.render() } } })
+        val swatch = { id: String, name: String, brand: Int, soft: Int, go: () -> Unit -> val on = p.theme == id
+            ui.col(View(a).apply { background = split(brand, soft); layoutParams = LinearLayout.LayoutParams(MATCH_PARENT, ui.dp(40)) }, ui.text(name, 14, bold = true).apply { gravity = Gravity.CENTER; maxLines = 1; setPadding(0, ui.dp(5), 0, 0) }).apply {
+                background = ui.box(Skin.WHITE, 14, if (on) brand else a.skin.line, if (on) 2.5 else 1); setPadding(ui.dp(5), ui.dp(5), ui.dp(5), ui.dp(7)); isSelected = on; isFocusable = true; contentDescription = "$name theme"; setAccessibilityDelegate(Ui.AsButton); setOnClickListener { go() } } }
+        val mine = Skin.own(p.hue, p.depth)
+        val themes = ui.col(ui.grid(4, Skin.ALL.map { k -> swatch(k.id, k.name, k.brand, k.soft) { p.theme = k.id; again() } }), ui.gap(8), swatch("own", "My own colour", mine.brand, mine.soft) { p.theme = "own"; again() })
+        if (p.theme == "own") {
+            val look = View(a).apply { background = split(mine.brand, mine.soft); layoutParams = LinearLayout.LayoutParams(MATCH_PARENT, ui.dp(28)) }
+            val slider = SeekBar(a).apply { max = 359; progress = p.hue; contentDescription = "Colour"; setPadding(ui.dp(16), ui.dp(12), ui.dp(16), ui.dp(12)); splitTrack = false
+                progressDrawable = GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, IntArray(13) { Skin.own((it * 30).coerceAtMost(359), 0).brand }).apply { setCornerRadius(ui.dp(6).toFloat()); setSize(-1, ui.dp(12)) }
+                thumbTintList = ColorStateList.valueOf(a.skin.ink)
+                setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+                    override fun onProgressChanged(b: SeekBar?, v: Int, byUser: Boolean) { val k = Skin.own(v, p.depth); look.background = split(k.brand, k.soft); if (byUser) p.hue = v }
+                    override fun onStartTrackingTouch(b: SeekBar?) {}
+                    override fun onStopTrackingTouch(b: SeekBar?) { again() }
+                }) }
+            for (v in listOf(ui.text("Slide to pick a colour").apply { setPadding(0, ui.dp(14), 0, ui.dp(2)) }, slider, look, ui.gap(10), ui.choice(listOf(0 to "Softer", 1 to "Normal", 2 to "Deeper"), p.depth) { p.depth = it; again() })) themes.addView(v)
+        }
+        for (v in listOf(ui.text("Header").apply { setPadding(0, ui.dp(14), 0, ui.dp(5)) }, ui.choice(listOf(false to "In colour", true to "Light"), p.lightHeader) { p.lightHeader = it; again() },
+            ui.text("Page background").apply { setPadding(0, ui.dp(12), 0, ui.dp(5)) }, ui.choice(listOf(false to "White", true to "Tinted"), p.tintedPage) { p.tintedPage = it; again() })) themes.addView(v)
         val label = { s: String -> ui.text(s).apply { setPadding(0, ui.dp(12), 0, ui.dp(5)) } }
         return ui.page(ui.col(ui.text("Settings", 30, bold = true), ui.head("Theme"), themes, ui.head("Voice"),
             label("Read back"), ui.choice(listOf("full" to "Everything", "short" to "Numbers", "alerts" to "Problems", "off" to "Off"), p.readback, 14) { p.readback = it },
@@ -170,8 +199,9 @@ class SettingsScreen(private val a: MainActivity) {
             ui.head("Privacy"), ui.check("Ask for the phone's screen lock when the app opens", p.lock) { p.lock = it }, ui.check("Block screenshots and hide the app in recents", p.secure) { p.secure = it; a.shield() },
             ui.head("Your data"), ui.text("Charts are kept only on this phone, in an AES-256 encrypted database. Uninstalling the app deletes them, so save backups."), ui.gap(10),
             ui.grid(2, listOf(ui.button("Save backup") { backup() }, ui.button("Restore backup", false) { restore() })), ui.gap(8), ui.note("Backups are password-protected and open in both the Android and web apps. A forgotten password cannot be recovered."),
+            ui.head("Made by"), ui.text(MAKER, 20, bold = true), ui.note("Creator of HirojPerioChart AI"),
             ui.head("How it classifies"), ui.text("CAL is probing depth plus recession. Periodontitis needs interdental CAL at two or more non-adjacent teeth, or buccal or oral CAL of 3 mm or more with pockets over 3 mm at two or more teeth. Stage comes from the worst interdental CAL, then complexity; grade from bone loss for age or five-year change, smoking and HbA1c. Extent is localised under 30% of teeth."), ui.gap(8),
-            ui.note("Sources: Tonetti, Greenwell and Kornman 2018 (stage and grade); Chapple et al. 2018 (health and gingivitis); Dietrich et al. 2019 (current status). Furcation: Hamp. Mobility: Miller.\n\nSuggestions are for the clinician to review. This app is not a certified medical device.\n\nBuilt with Vosk (Apache 2.0), SQLCipher Community Edition (© Zetetic LLC, BSD licence), JNA (Apache 2.0) and Hanken Grotesk (SIL OFL).\n\nVersion ${a.packageManager.getPackageInfo(a.packageName, 0).versionName}")))
+            ui.note("Sources: Tonetti, Greenwell and Kornman 2018 (stage and grade); Chapple et al. 2018 (health and gingivitis); Dietrich et al. 2019 (current status). Furcation: Hamp. Mobility: Miller.\n\nSuggestions are for the clinician to review. This app is not a certified medical device.\n\nBuilt with Vosk (Apache 2.0), SQLCipher Community Edition (© Zetetic LLC, BSD licence), JNA (Apache 2.0) and Hanken Grotesk (SIL OFL).\n\nVersion ${a.packageManager.getPackageInfo(a.packageName, 0).versionName}"))).also { v -> scroll = v; if (from > 0) v.post { v.scrollTo(0, from) } }
     }
 
     private fun secret() = ui.input("", type = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD)
@@ -181,7 +211,7 @@ class SettingsScreen(private val a: MainActivity) {
         a.flush(); val one = secret(); val two = secret()
         ui.form("Save a backup", ui.col(ui.text("Choose a password for this file. You need it to restore."), ui.field("Password", one), ui.field("Repeat it", two)), "Save") {
             if (one.value().length < 8) "Use at least 8 characters." else if (one.value() != two.value()) "The two don't match."
-            else { val word = one.value(); a.toast("Encrypting…"); a.background { val sealed = Backup.seal(a.store.export(), word).toByteArray(); { a.saveAs("PerioVoice backup ${a.today()}.json", "application/json", sealed) } }; null }
+            else { val word = one.value(); a.toast("Encrypting…"); a.background { val sealed = Backup.seal(a.store.export(), word).toByteArray(); { a.saveAs("HirojPerioChart backup ${a.today()}.json", "application/json", sealed) } }; null }
         }
     }
 

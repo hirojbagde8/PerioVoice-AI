@@ -23,6 +23,7 @@ import android.widget.LinearLayout
 import android.widget.Toast
 import com.periovoice.core.Classifier
 import com.periovoice.core.Exam
+import com.periovoice.core.MAKER
 import com.periovoice.core.NONE
 import com.periovoice.core.Patient
 import com.periovoice.core.Skin
@@ -42,6 +43,10 @@ class Prefs(private val p: SharedPreferences) {
     private fun s(k: String, d: String) = p.getString(k, d) ?: d
     private fun set(k: String, v: Any) { p.edit().apply { when (v) { is Boolean -> putBoolean(k, v); is Int -> putInt(k, v); is Float -> putFloat(k, v); else -> putString(k, v.toString()) } }.apply() }
     var theme: String get() = s("theme", "rose"); set(v) = set("theme", v)
+    var hue: Int get() = p.getInt("hue", 340); set(v) = set("hue", v)
+    var depth: Int get() = p.getInt("depth", 1); set(v) = set("depth", v)
+    var lightHeader: Boolean get() = p.getBoolean("lightHeader", false); set(v) = set("lightHeader", v)
+    var tintedPage: Boolean get() = p.getBoolean("tintedPage", false); set(v) = set("tintedPage", v)
     var universal: Boolean get() = p.getBoolean("universal", false); set(v) = set("universal", v)
     var archSweep: Boolean get() = p.getBoolean("archSweep", true); set(v) = set("archSweep", v)
     var mesialFirst: Boolean get() = p.getBoolean("mesialFirst", false); set(v) = set("mesialFirst", v)
@@ -61,7 +66,9 @@ class MainActivity : Activity() {
     lateinit var prefs: Prefs
     lateinit var store: Store
     lateinit var ui: Ui
-    val skin get() = Skin.of(prefs.theme)
+    /** The chosen colours on white, as used on reports. */
+    val paper get() = Skin.of(prefs.theme, prefs.hue, prefs.depth)
+    val skin get() = paper.let { if (prefs.lightHeader) it.lightHeader() else it }.let { if (prefs.tintedPage) it.tintedPage() else it }
     var exam: Exam? = null
     var patient: Patient? = null
     var session: VoiceSession? = null
@@ -90,7 +97,7 @@ class MainActivity : Activity() {
                 val e = s.exam(prefs.last); val p = e?.let { s.patient(it.patientId) }
                 main.post { store = s; opened = true; if (e != null && p != null) { use(p, e); tab = "chart" }; enter() }
             } catch (x: Throwable) {
-                android.util.Log.e("PerioVoice", "Could not open the database", x)
+                android.util.Log.e("HirojPerioChart", "Could not open the database", x)
                 main.post { cover("The encrypted chart database could not be opened.\n\n${x.message ?: x.javaClass.simpleName}\n\nNothing has been deleted. Restart the phone and try again.") }
             }
         }
@@ -99,9 +106,10 @@ class MainActivity : Activity() {
     fun shield() { window.setFlags(if (prefs.secure) WindowManager.LayoutParams.FLAG_SECURE else 0, WindowManager.LayoutParams.FLAG_SECURE) }
 
     private fun cover(message: String, button: String? = null, go: () -> Unit = {}) {
-        ui = Ui(this, skin); window.statusBarColor = skin.brand
-        setContentView(ui.col(ui.logo(72).apply { (layoutParams as LinearLayout.LayoutParams).gravity = Gravity.CENTER_HORIZONTAL }, ui.gap(16), ui.text(message, 17, skin.onBrand).apply { gravity = Gravity.CENTER; setPadding(ui.dp(24), 0, ui.dp(24), ui.dp(24)) })
-            .apply { setGravity(Gravity.CENTER); setBackgroundColor(skin.brand); fitsSystemWindows = true
+        ui = Ui(this, skin); window.statusBarColor = skin.head
+        setContentView(ui.col(ui.logo(72).apply { (layoutParams as LinearLayout.LayoutParams).gravity = Gravity.CENTER_HORIZONTAL }, ui.gap(16), ui.text("HirojPerioChart AI", 26, skin.onHead, true).apply { gravity = Gravity.CENTER; setPadding(0, 0, 0, ui.dp(12)) }, ui.text(message, 17, skin.onHead).apply { gravity = Gravity.CENTER; setPadding(ui.dp(24), 0, ui.dp(24), ui.dp(24)) })
+            .apply { setGravity(Gravity.CENTER); setBackgroundColor(skin.head); fitsSystemWindows = true; systemUiVisibility = bars()
+                addView(ui.text("Made by $MAKER", 15, skin.onHead).apply { gravity = Gravity.CENTER; setPadding(0, 0, 0, ui.dp(24)) })
                 if (button != null) addView(ui.button(button, false, go = go), LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT)) })
         chart = null
     }
@@ -110,35 +118,37 @@ class MainActivity : Activity() {
     private fun enter() {
         val guard = getSystemService(KEYGUARD_SERVICE) as KeyguardManager
         if (!prefs.lock || unlocked || !guard.isDeviceSecure) { unlocked = true; render(); return }
-        cover("PerioVoice AI is locked", "Unlock") { askLock() }
+        cover("HirojPerioChart AI is locked", "Unlock") { askLock() }
         askLock()
     }
 
     @Suppress("DEPRECATION")
     private fun askLock() {
         val guard = getSystemService(KEYGUARD_SERVICE) as KeyguardManager
-        guard.createConfirmDeviceCredentialIntent("PerioVoice AI", "Unlock to see patient charts")?.let { startActivityForResult(it, 1) }
+        guard.createConfirmDeviceCredentialIntent("HirojPerioChart AI", "Unlock to see patient charts")?.let { startActivityForResult(it, 1) }
     }
 
     // ---- Screen frame ----
 
-    fun render() {
-        ui = Ui(this, skin); window.statusBarColor = skin.brand
-        window.navigationBarColor = if (tab == "chart") skin.tint else 0xFFFFFFFF.toInt()
+    /** Dark icons on the light navigation bar, and on the status bar when the header is light. */
+    private fun bars() = 0x10 or if (prefs.lightHeader) 0x2000 else 0
+
+    fun render(from: Int = 0) {
+        ui = Ui(this, skin); window.statusBarColor = skin.head
+        window.navigationBarColor = if (tab == "chart") skin.tint else skin.bg
         val wide = resources.configuration.screenWidthDp >= 700
-        val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setBackgroundColor(0xFFFFFFFF.toInt()); fitsSystemWindows = true
-            systemUiVisibility = 0x10 /* dark icons on the light navigation bar */ }
-        val name = ui.row(ui.logo(30).apply { (layoutParams as LinearLayout.LayoutParams).rightMargin = ui.dp(8) }, ui.text("PerioVoice AI", 18, skin.onBrand, true))
+        val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setBackgroundColor(skin.bg); fitsSystemWindows = true; systemUiVisibility = bars() }
+        val name = ui.row(ui.logo(30).apply { (layoutParams as LinearLayout.LayoutParams).rightMargin = ui.dp(8) }, ui.text("HirojPerioChart AI", 18, skin.onHead, true))
         who = ui.col().apply { isClickable = true; isFocusable = true; setOnClickListener { go("patients") }; minimumHeight = ui.dp(44); setGravity(Gravity.CENTER_VERTICAL) }
         val tabs = LinearLayout(this)
         for ((id, label) in listOf("chart" to "Chart", "summary" to "Diagnosis", "patients" to "Patients", "settings" to "Settings")) {
             val on = id == tab
-            tabs.addView(ui.text(label, 16, if (on) skin.brand else skin.onBrand, true).apply { gravity = Gravity.CENTER; minHeight = ui.dp(46); setPadding(ui.dp(15), 0, ui.dp(15), 0); isSelected = on; isClickable = true; isFocusable = true
-                if (on) background = ui.box(0xFFFFFFFF.toInt()).apply { val r = ui.dp(12).toFloat(); setCornerRadii(floatArrayOf(r, r, r, r, 0f, 0f, 0f, 0f)) }
+            tabs.addView(ui.text(label, 16, if (on) skin.brand else skin.onHead, true).apply { gravity = Gravity.CENTER; minHeight = ui.dp(46); setPadding(ui.dp(15), 0, ui.dp(15), 0); isSelected = on; isClickable = true; isFocusable = true
+                if (on) background = ui.box(skin.bg).apply { val r = ui.dp(12).toFloat(); setCornerRadii(floatArrayOf(r, r, r, r, 0f, 0f, 0f, 0f)) }
                 setAccessibilityDelegate(Ui.AsButton); setOnClickListener { go(id) } })
         }
         val scroll = HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false; addView(tabs) }
-        val head = LinearLayout(this).apply { setBackgroundColor(skin.brand); setPadding(ui.dp(12), ui.dp(6), ui.dp(12), 0) }
+        val head = LinearLayout(this).apply { setBackgroundColor(skin.head); setPadding(ui.dp(12), ui.dp(6), ui.dp(12), 0) }
         if (wide) {
             head.setGravity(Gravity.BOTTOM)
             head.addView(name); head.addView(scroll, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f).apply { leftMargin = ui.dp(16) }); head.addView(who, LinearLayout.LayoutParams(ui.dp(200), WRAP_CONTENT))
@@ -152,7 +162,7 @@ class MainActivity : Activity() {
         chart = null
         title()
         val view: View = when {
-            tab == "settings" -> SettingsScreen(this).view()
+            tab == "settings" -> SettingsScreen(this).view(from)
             tab == "patients" || exam == null -> PatientsScreen(this).view()
             tab == "summary" -> SummaryScreen(this).view()
             else -> ChartScreen(this, wide).also { chart = it }.view()
@@ -164,8 +174,8 @@ class MainActivity : Activity() {
     fun title() {
         who.removeAllViews()
         val e = exam; val p = patient
-        who.addView(ui.text(p?.name ?: "No patient", 16, skin.onBrand, true).apply { gravity = Gravity.END; maxLines = 1; ellipsize = android.text.TextUtils.TruncateAt.END })
-        who.addView(ui.text(if (e == null) "Choose or add one" else "${e.type}, ${nice(e.date)}", 14, skin.onBrand).apply { gravity = Gravity.END; maxLines = 1 })
+        who.addView(ui.text(p?.name ?: "No patient", 16, skin.onHead, true).apply { gravity = Gravity.END; maxLines = 1; ellipsize = android.text.TextUtils.TruncateAt.END })
+        who.addView(ui.text(if (e == null) "Choose or add one" else "${nice(e.date)}, ${e.type}", 14, skin.onHead).apply { gravity = Gravity.END; maxLines = 1; ellipsize = android.text.TextUtils.TruncateAt.END })
     }
 
     fun go(to: String) { flush(); chart?.stop(); tab = to; render() }
@@ -242,7 +252,7 @@ class MainActivity : Activity() {
         val go = allowed; allowed = null
         if (code != 2) return
         if (results.firstOrNull() == PackageManager.PERMISSION_GRANTED) go?.invoke()
-        else toast("Voice charting needs the microphone. You can allow it in the phone's settings for PerioVoice AI, or use the keypad.")
+        else toast("Voice charting needs the microphone. You can allow it in the phone's settings for HirojPerioChart AI, or use the keypad.")
     }
 
     // ---- Files ----

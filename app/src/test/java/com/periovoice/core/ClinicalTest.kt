@@ -129,6 +129,13 @@ class ClinicalTest {
         s.hear("undo"); assertEquals(was, e.toJson())
     }
 
+    @Test fun everyThemeColourStaysReadable() {
+        for (h in 0..359) for (d in 0..2) for (k in listOf(Skin.own(h, d), Skin.own(h, d).lightHeader().tintedPage())) {
+            assertTrue("$h/$d", Skin.contrast(k.brand, k.onBrand) >= 4.5 && Skin.contrast(k.onHead, k.head) >= 4.5 && Skin.contrast(k.mute, k.soft) >= 4.5 && Skin.contrast(k.mute, k.bg) >= 4.5 && Skin.contrast(k.ink, k.soft) >= 7)
+        }
+        for (k in Skin.ALL) assertTrue(k.name, Skin.contrast(k.brand, k.onBrand) >= 4.5 && Skin.contrast(k.mute, k.soft) >= 4.5)
+    }
+
     @Test fun backupRoundTrip() {
         val sealed = Backup.seal("नमस्ते {}", "correct horse", 2000)
         assertEquals("नमस्ते {}", Backup.open(sealed, "correct horse"))

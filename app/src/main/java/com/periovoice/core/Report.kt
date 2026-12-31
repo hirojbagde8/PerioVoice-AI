@@ -34,6 +34,7 @@ class Report(val p: Patient, val e: Exam, val before: Exam?, val clinic: String,
         pen.line(left, H - 34, right, H - 34, skin.line, 0.6f)
         pen.text(NOTE, left, H - 21, 8f, skin.mute)
         pen.text("Page $page", right, H - 21, 8f, skin.mute, 2)
+        pen.text("Made with HirojPerioChart AI by $MAKER", left, H - 11, 7f, skin.mute)
     }
 
     private fun need(h: Float) { if (y + h > H - 44) newPage() }
@@ -58,7 +59,7 @@ class Report(val p: Patient, val e: Exam, val before: Exam?, val clinic: String,
         newPage()
         pen.rect(0f, 0f, W, 62f, skin.soft)
         pen.text("Periodontal chart", left, 40f, 21f, skin.ink, 0, true)
-        pen.text(if (clinic == "") "PerioVoice AI" else clinic, right, 32f, 11f, skin.ink, 2, true)
+        pen.text(if (clinic == "") "HirojPerioChart AI" else clinic, right, 32f, 11f, skin.ink, 2, true)
         pen.text("${e.type} · ${nice(e.date)}", right, 47f, 10f, skin.mute, 2)
         y = 82f
         val bits = listOf(p.name.ifEmpty { "Unnamed patient" }, if (p.code == "") "" else "ID ${p.code}",

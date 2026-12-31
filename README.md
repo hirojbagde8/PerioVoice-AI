@@ -1,4 +1,6 @@
-# PerioVoice AI
+# HirojPerioChart AI
+
+**Made by Dr Hiroj Siddharth Bagde**
 
 Voice-driven periodontal charting. Say "three two four, bleeding distal" and the chart fills in, reads the entry back, and lets you correct it by hand.
 
@@ -9,9 +11,11 @@ Voice-driven periodontal charting. Say "three two four, bleeding distal" and the
 
 ## Install
 
-**Android 8.0 or later:** open [Releases](../../releases/latest) on the phone, download `PerioVoice-AI.apk`, open it, and allow installs from your browser when asked.
+**Android 8.0 or later:** open [Releases](../../releases/latest) on the phone, download `HirojPerioChart-AI.apk`, open it, and allow installs from your browser when asked.
 
-**Web:** download `PerioVoice-AI-web.html` from the same page and open it in Chrome or Edge.
+Earlier versions were called PerioVoice AI. This one installs over them and keeps their charts, because the app ID (`com.periovoice.ai`) is unchanged.
+
+**Web:** download `HirojPerioChart-AI-web.html` from the same page and open it in Chrome or Edge.
 
 ## What it charts
 
@@ -37,6 +41,10 @@ Findings that need judgement, such as mobility that may be secondary occlusal tr
 **The suggestion is for a clinician to review. This is not a certified medical device and has not been clinically validated.**
 
 References: Tonetti, Greenwell and Kornman 2018, *J Periodontol* 89:S159; Papapanou et al. 2018, *J Periodontol* 89:S173; Chapple et al. 2018, *J Periodontol* 89:S74; Dietrich et al. 2019, *Br Dent J* 226:16.
+
+## Themes
+
+Eight light themes, or pick your own colour with a slider. The header can be coloured or light, and pages white or tinted. Colours are darkened as needed so text always stays readable. Clinical colours (amber from 4 mm, red from 6 mm, bleeding, pus, plaque) never change.
 
 ## Voice commands
 

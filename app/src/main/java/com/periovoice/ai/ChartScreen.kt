@@ -104,7 +104,7 @@ class ChartScreen(private val a: MainActivity, private val wide: Boolean) {
             col.box.background = if (n == s.slot) ui.box(white, 12, k.brand, 2.5) else ui.box(white, 12, k.line, 1)
             col.box.contentDescription = "${site[p]}: probing ${if (v == NONE) "not recorded" else v}, recession ${if (r == NONE) "not recorded" else r}"
             listOf(t.bop, t.sup, t.plq).forEachIndexed { x, on -> val b = col.flags[x]
-                b.background = ui.box(if (on[i]) intArrayOf(Clinical.BLOOD, Clinical.PUS, Clinical.PLAQUE)[x] else k.tint, 9); b.setTextColor(if (!on[i]) k.mute else if (x == 1) 0xFF2B1C00.toInt() else white)
+                b.background = ui.box(if (on[i]) intArrayOf(Clinical.BLOOD, Clinical.PUS, Clinical.PLAQUE)[x] else k.soft, 9); b.setTextColor(if (!on[i]) k.mute else if (x == 1) 0xFF2B1C00.toInt() else white)
                 b.contentDescription = "${arrayOf("Bleeding", "Pus", "Plaque")[x]}, ${site[p].lowercase()}, ${if (on[i]) "yes" else "no"}" }
         }
         fun mode(v: TextView, on: Boolean) { v.background = ui.press(ui.box(if (on) k.brand else k.soft, 10)); v.setTextColor(if (on) k.onBrand else k.ink); v.isSelected = on }

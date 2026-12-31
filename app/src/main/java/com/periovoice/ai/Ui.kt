@@ -51,7 +51,7 @@ class Ui(val c: Context, val k: Skin) {
     fun row(vararg v: View) = LinearLayout(c).apply { setGravity(Gravity.CENTER_VERTICAL); v.forEach { addView(it) } }
     /** The app's tooth mark, with its voice bars in the theme colour. */
     fun logo(size: Number) = android.widget.FrameLayout(c).apply {
-        for (id in intArrayOf(R.drawable.mark_tooth, R.drawable.mark_bars)) addView(android.widget.ImageView(c).apply { setImageResource(id); if (id == R.drawable.mark_bars) imageTintList = ColorStateList.valueOf(k.brand) }, android.widget.FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
+        for (id in intArrayOf(R.drawable.mark_tooth, R.drawable.mark_bars)) addView(android.widget.ImageView(c).apply { setImageResource(id); imageTintList = ColorStateList.valueOf(if (id == R.drawable.mark_bars) k.bars else k.mark) }, android.widget.FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
         layoutParams = LinearLayout.LayoutParams(dp(size), dp(size))
     }
     fun gap(h: Number) = View(c).apply { layoutParams = LinearLayout.LayoutParams(MATCH_PARENT, dp(h)) }
@@ -68,6 +68,7 @@ class Ui(val c: Context, val k: Skin) {
 
     fun page(content: LinearLayout): ScrollView = ScrollView(c).apply {
         isFillViewport = true
+        setBackgroundColor(k.bg)
         val side = maxOf(dp(16), (resources.displayMetrics.widthPixels - dp(760)) / 2)
         content.setPadding(side, dp(18), side, dp(48)); addView(content, ViewGroup.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
     }

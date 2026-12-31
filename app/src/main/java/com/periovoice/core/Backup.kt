@@ -17,14 +17,14 @@ object Backup {
         val c = Cipher.getInstance("AES/GCM/NoPadding")
         c.init(Cipher.ENCRYPT_MODE, key(password, salt, rounds), GCMParameterSpec(128, iv))
         val b = Base64.getEncoder()
-        return Json.write(linkedMapOf("app" to "PerioVoice AI", "sealed" to 1, "rounds" to rounds, "salt" to b.encodeToString(salt),
+        return Json.write(linkedMapOf("app" to "HirojPerioChart AI", "sealed" to 1, "rounds" to rounds, "salt" to b.encodeToString(salt),
             "iv" to b.encodeToString(iv), "data" to b.encodeToString(c.doFinal(plain.toByteArray(Charsets.UTF_8)))))
     }
 
     /** Throws [IllegalArgumentException] with a message for the user if the file or password is wrong. */
     fun open(text: String, password: String): String {
-        val m = try { Json.parse(text) as Map<*, *> } catch (e: Exception) { throw IllegalArgumentException("This is not a PerioVoice backup.") }
-        if (m["sealed"] != 1L) throw IllegalArgumentException("This is not a PerioVoice backup.")
+        val m = try { Json.parse(text) as Map<*, *> } catch (e: Exception) { throw IllegalArgumentException("This is not a HirojPerioChart backup.") }
+        if (m["sealed"] != 1L) throw IllegalArgumentException("This is not a HirojPerioChart backup.")
         try {
             val d = Base64.getDecoder()
             val c = Cipher.getInstance("AES/GCM/NoPadding")

@@ -78,7 +78,7 @@ object Xlsx {
     fun exam(p: Patient, e: Exam, universal: Boolean): List<Sheet> {
         val s = Stats(e); val dx = Classifier.classify(e)
         val sum = Sheet("Summary", listOf(30, 70))
-        sum.head("Periodontal examination", "PerioVoice AI")
+        sum.head("Periodontal examination", "HirojPerioChart AI")
         sum.row("Patient", p.name); sum.row("Patient ID", p.code); sum.row("Date", nice(e.date)); sum.row("Examination", e.type); sum.row("Examiner", e.examiner)
         sum.head("Findings", null)
         sum.row("Natural teeth", s.present); sum.row("Implants", s.implants); sum.row("Sites probed", s.probed)
@@ -90,6 +90,7 @@ object Xlsx {
         sum.row("Suggested, for clinician review", dx.title)
         dx.reasons.forEach { sum.row("Finding", it) }; dx.checks.forEach { sum.row("Check", it) }; dx.gaps.forEach { sum.row("Missing", it) }
         if (e.notes != "") { sum.head("Notes", null); sum.row("", e.notes) }
+        sum.row(null, null); sum.row("Made with", "HirojPerioChart AI by $MAKER")
 
         val ch = Sheet("Chart", listOf(8, 10) + List(41) { 7 }, 2)
         val sites = arrayOf("MB", "B", "DB", "ML", "L", "DL")

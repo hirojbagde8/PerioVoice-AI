@@ -98,7 +98,7 @@ class Store(c: Context) {
     private fun inOne(f: () -> Unit) { db.beginTransaction(); try { f(); db.setTransactionSuccessful() } finally { db.endTransaction() } }
 
     /** The same layout the web app uses, so either can restore the other's backup. */
-    fun export(): String = Json.write(linkedMapOf("app" to "PerioVoice AI", "patients" to strings("SELECT json FROM patients").map { Json.parse(it) },
+    fun export(): String = Json.write(linkedMapOf("app" to "HirojPerioChart AI", "patients" to strings("SELECT json FROM patients").map { Json.parse(it) },
         "exams" to strings("SELECT json FROM exams").map { Json.parse(it) }))
 
     /** Returns how many patients and examinations were restored. Nothing changes if any part fails. */

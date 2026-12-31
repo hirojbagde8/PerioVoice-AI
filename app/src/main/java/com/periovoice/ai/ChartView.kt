@@ -3,7 +3,6 @@ package com.periovoice.ai
 import android.animation.ValueAnimator
 import android.content.Context
 import android.graphics.Canvas
-import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Picture
 import android.view.GestureDetector
@@ -30,11 +29,11 @@ class ChartView(c: Context, private val tapped: (Chart.Hit) -> Unit) : View(c) {
     private var skin = Skin.ALL[0]
     private var universal = false
     private var move: ValueAnimator? = null
-    private val white = Paint().apply { color = Color.WHITE }
+    private val paper = Paint()
 
     init { contentDescription = "Periodontal chart"; isFocusable = true }
 
-    fun show(e: Exam, s: VoiceSession, k: Skin, uni: Boolean) { exam = e; session = s; skin = k; universal = uni; refresh() }
+    fun show(e: Exam, s: VoiceSession, k: Skin, uni: Boolean) { exam = e; session = s; skin = k; paper.color = k.bg; universal = uni; refresh() }
 
     fun refresh() {
         val e = exam ?: return; val s = session ?: return
@@ -76,11 +75,11 @@ class ChartView(c: Context, private val tapped: (Chart.Hit) -> Unit) : View(c) {
 
     override fun onDraw(c: Canvas) {
         val pic = picture ?: return; val k = scale()
-        c.drawColor(Color.WHITE)
+        c.drawColor(skin.bg)
         c.save(); c.translate(-x0, -y0); c.scale(k, k); c.drawPicture(pic); c.restore()
         if (x0 > 0) {
             val w = (Chart.LABEL - 1) * k
-            c.save(); c.clipRect(0f, 0f, w, height.toFloat()); c.drawRect(0f, 0f, w, height.toFloat(), white)
+            c.save(); c.clipRect(0f, 0f, w, height.toFloat()); c.drawRect(0f, 0f, w, height.toFloat(), paper)
             c.translate(0f, -y0); c.scale(k, k); c.drawPicture(pic); c.restore()
         }
     }
