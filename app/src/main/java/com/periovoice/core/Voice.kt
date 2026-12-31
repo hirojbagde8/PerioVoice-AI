@@ -64,7 +64,7 @@ object Vocab {
 
     /** Sound-alikes for dental words that speech engines do not know. */
     val ALIKE = listOf(Regex("\\b(me|knee|new) zeal\\b|\\bmessy (all|ill|old)\\b") to "mesial", Regex("\\b(for|four|five) occasions?\\b") to "furcation",
-        Regex("\\b(palate|pallet) (all|middle|tongue)\\b") to "palatal", Regex("\\blink (will|while)\\b|\\blink one$") to "lingual", Regex("\\b(this|just|does) still\\b") to "distal")
+        Regex("\\b(palate|pallet) (all|middle|tongue|while)\\b") to "palatal", Regex("\\blink (will|while)\\b|\\blink one$") to "lingual", Regex("\\b(this|just|does) still\\b") to "distal")
 }
 
 class VoiceOptions {

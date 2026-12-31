@@ -214,7 +214,7 @@ const WORDS=new Map();for(const src of[SPOKEN,HEARD])for(const k in src)for(cons
 NUMS.forEach((w,i)=>WORDS.set(w,"#"+i));Object.entries({oh:0,won:1,to:2,too:2,tree:3,free:3,for:4,fore:4,ate:8,nein:9,twenty:20,thirty:30,forty:40}).forEach(([w,n])=>WORDS.set(w,"#"+n));
 const HINTS=Object.values(SPOKEN).flatMap(s=>s.split(" ")).concat(NUMS);
 /* Sound-alikes for dental words that speech engines do not know. */
-const ALIKE=[[/\b(me|knee|new) zeal\b|\bmessy (all|ill|old)\b/g,"mesial"],[/\b(for|four|five) occasions?\b/g,"furcation"],[/\b(palate|pallet) (all|middle|tongue)\b/g,"palatal"],[/\blink (will|while)\b|\blink one$/g,"lingual"],[/\b(this|just|does) still\b/g,"distal"]];
+const ALIKE=[[/\b(me|knee|new) zeal\b|\bmessy (all|ill|old)\b/g,"mesial"],[/\b(for|four|five) occasions?\b/g,"furcation"],[/\b(palate|pallet) (all|middle|tongue|while)\b/g,"palatal"],[/\blink (will|while)\b|\blink one$/g,"lingual"],[/\b(this|just|does) still\b/g,"distal"]];
 class Unclear extends Error{}
 const POS=["mesial","middle","distal"],copyTooth=t=>({...t,pd:[...t.pd],rec:[...t.rec],furc:[...t.furc]});
 
