@@ -161,7 +161,7 @@ class SettingsScreen(private val a: MainActivity) {
         return ui.page(ui.col(ui.text("Settings", 30, bold = true), ui.head("Theme"), themes, ui.head("Voice"),
             label("Read back"), ui.choice(listOf("full" to "Everything", "short" to "Numbers", "alerts" to "Problems", "off" to "Off"), p.readback, 14) { p.readback = it },
             label("Speaking speed"), ui.choice(listOf(0.9f to "Slow", 1.1f to "Normal", 1.4f to "Fast"), p.rate) { p.rate = it },
-            label("Accent to listen for"), ui.choice(listOf("model-en-in" to "Indian English", "model-en-us" to "US English"), p.model) { p.model = it }, ui.gap(6), ui.note("Speech is recognised on this phone. Nothing is recorded or sent."),
+            ui.gap(6), ui.note("Speech is recognised on this phone. Nothing is recorded or sent."),
             ui.head("Charting"), label("Tooth numbers"), ui.choice(listOf(false to "FDI (11 to 48)", true to "Universal (1 to 32)"), p.universal) { options { p.universal = it } },
             label("Route"), ui.choice(listOf(true to "Along the arch", false to "Tooth by tooth"), p.archSweep) { options { p.archSweep = it } },
             label("Order of the three readings"), ui.choice(listOf(false to "As you travel", true to "Mesial first"), p.mesialFirst) { options { p.mesialFirst = it } },

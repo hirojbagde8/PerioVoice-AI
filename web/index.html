@@ -208,11 +208,13 @@ const notPerio=(s,gaps,dx)=>{const bed=s.natural.some(t=>six.some(i=>cal(t,i)>=1
 
 /* ---- Voice: a constrained dental vocabulary ---- */
 const NUMS="zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(" ");
-const SPOKEN={TOOTH:"tooth",BUCCAL:"buccal facial cheek outer",ORAL:"palatal lingual palate tongue inner",MESIAL:"mesial front",MID:"middle center",DISTAL:"distal rear",ALL:"all",PD:"pocket depth probing",REC:"recession margin",MINUS:"minus",WIDTH:"width",BOP:"bleeding blood",SUP:"suppuration pus",PLQ:"plaque",FURC:"furcation fork",MOB:"mobility mobile",MISSING:"missing absent",IMPLANT:"implant",PRESENT:"present",NEXT:"next",PREV:"previous back",SKIP:"skip",UNDO:"undo wrong",REPEAT:"repeat",FIX:"correction correct change",YES:"yes confirm",NO:"no cancel",CLEAR:"clear",STOP:"stop pause",FILL:"grade degree class and"};
-const HEARD={TOOTH:"teeth truth",BUCCAL:"buckle bucal buccle buckel buckled bucco labial",ORAL:"palette pallet palatial palatals linguel lingo",MESIAL:"medial mezial misial measial missile messial",MID:"mid centre central",DISTAL:"distil distill distel distall distale",PD:"pockets depths pd ppd",REC:"recessions receding",MINUS:"negative -",WIDTH:"keratinized keratinised",BOP:"bleed bleeds bop",SUP:"puss",PLQ:"plaques plack",FURC:"furcations bifurcation vocation frication",MOB:"mobil",UNDO:"undue",REPEAT:"again",FIX:"corrections",YES:"yeah yep okay ok",NO:"nope not",STOP:"paws",FILL:"the a is at on of please number mm millimeter millimeters millimetre millimetres reading readings stage"};
+const SPOKEN={TOOTH:"tooth number",BUCCAL:"buccal facial cheek outer",ORAL:"palatal lingual palate tongue inner",MESIAL:"mesial",MID:"middle center",DISTAL:"distal",ALL:"all",PD:"pocket depth probing",REC:"recession margin",MINUS:"minus",WIDTH:"width",BOP:"bleeding blood",SUP:"suppuration pus",PLQ:"plaque",FURC:"furcation fork",MOB:"mobility mobile",MISSING:"missing absent",IMPLANT:"implant",PRESENT:"present",NEXT:"next",PREV:"previous back",SKIP:"skip",UNDO:"undo wrong",REPEAT:"repeat",FIX:"correction correct change",YES:"yes confirm",NO:"no cancel",CLEAR:"clear",STOP:"stop pause",FILL:"grade degree class and"};
+const HEARD={TOOTH:"teeth truth",BUCCAL:"buckle bucal buccle buckel buckled bucco labial",ORAL:"palette pallet palatial palatals linguel lingo",MESIAL:"medial mezial misial measial missile messial",MID:"mid centre central",DISTAL:"distil distill distel distall distale",PD:"pockets depths pd ppd",REC:"recessions receding",MINUS:"negative -",WIDTH:"keratinized keratinised",BOP:"bleed bleeds bop",SUP:"puss bus separation",PLQ:"plaques plack black",FURC:"furcations bifurcation vocation frication",MOB:"mobil",UNDO:"undue",REPEAT:"again",FIX:"corrections",YES:"yeah yep okay ok",NO:"nope not",STOP:"paws",FILL:"the a is at on of please mm millimeter millimeters millimetre millimetres reading readings stage"};
 const WORDS=new Map();for(const src of[SPOKEN,HEARD])for(const k in src)for(const w of src[k].split(" "))WORDS.set(w,k);
 NUMS.forEach((w,i)=>WORDS.set(w,"#"+i));Object.entries({oh:0,won:1,to:2,too:2,tree:3,free:3,for:4,fore:4,ate:8,nein:9,twenty:20,thirty:30,forty:40}).forEach(([w,n])=>WORDS.set(w,"#"+n));
 const HINTS=Object.values(SPOKEN).flatMap(s=>s.split(" ")).concat(NUMS);
+/* Sound-alikes for dental words that speech engines do not know. */
+const ALIKE=[[/\b(me|knee|new) zeal\b|\bmessy (all|ill|old)\b/g,"mesial"],[/\b(for|four|five) occasions?\b/g,"furcation"],[/\b(palate|pallet) (all|middle|tongue)\b/g,"palatal"],[/\blink (will|while)\b|\blink one$/g,"lingual"],[/\b(this|just|does) still\b/g,"distal"]];
 class Unclear extends Error{}
 const POS=["mesial","middle","distal"],copyTooth=t=>({...t,pd:[...t.pd],rec:[...t.rec],furc:[...t.furc]});
 
@@ -248,10 +250,12 @@ class Session{
     const say=r.said.map(s=>s.where==""?s.text:s.text==""?s.where:`${s.where}: ${s.text}`).join(". "),brief=r.said.map(s=>s.text==""?s.where:s.text).join(". ");
     if(!force&&(r.doubt||conf<this.opt.minConf)){this.restore(before);this.pending=k;return this.done("ASK",`${say}.${r.doubt?" "+r.doubt:""} Yes or no?`)}
     this.push(before);const more=r.group&&this.slot?`. ${3-this.slot} more`:"";if(more)return this.done("OK",say+more,brief+more);return r.ended?this.done("OK",say+". End of chart",brief+". End of chart"):this.done("OK",say,brief)}
-  tokens(text){const raw=text.toLowerCase().replace(/[,.;:!?]+(?=\s|$)/g," ").replace(/(?<=\d)[-–/](?=\d)/g," ").replace(/-(?=\d)/g,"minus ").trim().split(/\s+/).filter(Boolean);
+  tokens(text){let low=text.toLowerCase().trim();for(const[a,b]of ALIKE)low=low.replace(a,b);const raw=low.replace(/[,.;:!?]+(?=\s|$)/g," ").replace(/(?<=\d)[-–/](?=\d)/g," ").replace(/-(?=\d)/g,"minus ").trim().split(/\s+/).filter(Boolean);
     if(raw.every(w=>w=="[unk]"))return[];const out=[];
     for(const w of raw){if(w=="[unk]")throw new Unclear("Part of that was unclear. Say it again.");if(/^[0-9]+$/.test(w)){this.digits(w,out);continue}
-      const m=WORDS.get(w);if(!m)throw new Unclear(`I don't know the word "${w}".`);if(m!="FILL")out.push(m)}
+      const m=WORDS.get(w);if(!m)throw new Unclear(`I don't know the word "${w}".`);if(w=="number"&&out[out.length-1]=="TOOTH")continue;if(m!="FILL")out.push(m)}
+    /* "one two three" is sometimes heard as "one tooth three": a tooth needs two digits, so this can only be a 2. */
+    const one=t=>/^#[0-9]$/.test(t||"");if(!this.opt.universal)for(let i=1;i<out.length;i++)if(out[i]=="TOOTH"&&/^#/.test(out[i-1])&&one(out[i+1])&&!/^#/.test(out[i+2]||""))out[i]="#2";
     return out}
   digits(w,out){const at=out[out.length-1]=="TOOTH",n=w.length;if(at&&n<=2)return out.push("#"+ +w);
     if(at&&n==5&&!this.opt.universal)return out.push("#"+ +w.slice(0,2),...[...w.slice(2)].map(c=>"#"+c));

@@ -107,6 +107,14 @@ class ClinicalTest {
         s.hear("tooth two six palatal five two three"); assertEquals("palatal is swept back: distal first on the left", listOf(3, 2, 5), e.t(26).pd.toList().subList(3, 6))
     }
 
+    @Test fun soundAlikesFromTheOfflineRecogniser() {
+        val e = Exam("e", "p", "d"); val s = VoiceSession(e, VoiceOptions())
+        s.hear("number one six"); s.hear("one tooth three"); assertEquals(listOf(3, 2, 1), e.t(16).pd.toList().subList(0, 3))
+        s.hear("bleeding me zeal distal"); assertEquals(listOf(true, false, true), e.t(16).bop.toList().subList(0, 3))
+        s.hear("for occasion two"); assertEquals(2, e.t(16).furc[0]); s.hear("tooth one six palate all for occasion messy all one"); assertEquals(1, e.t(16).furc[1])
+        s.hear("tooth four six link will four four four"); assertEquals(4, e.t(46).pd[4])
+    }
+
     @Test fun partlyFilledSurfaceIsAnnounced() {
         val s = VoiceSession(Exam("e", "p", "d"), VoiceOptions())
         assertEquals("1 8 buccal: 4, 5. 1 more", s.hear("four five").say); assertEquals("1 8 buccal: 5", s.hear("five").say)

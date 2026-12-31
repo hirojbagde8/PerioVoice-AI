@@ -32,17 +32,18 @@ jobs:
 
       - name: The two engines agree
         run: |
-          node tools/make-parity.js
-          git diff --exit-code --stat shared/parity.json
+          node tools/make-parity.js && node tools/make-grammar.js
+          git diff --exit-code --stat
 
       - name: Unit tests
         run: ./gradlew --no-daemon testReleaseUnitTest
 
       - name: Offline voice check
         run: |
-          sudo apt-get install -y -q espeak-ng ffmpeg > /dev/null
+          set -o pipefail
+          sudo apt-get install -y -q flite ffmpeg > /dev/null
           pip install -q vosk
-          python tools/voice-check.py | tee voice-report.txt
+          python tools/voice-check.py 2>&1 | grep -av WARNING | tee voice-report.txt
           { echo '```'; cat voice-report.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Build
@@ -58,19 +59,10 @@ jobs:
             dist
             voice-report.txt
 
-      - name: Release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh release create "v1.0.$GITHUB_RUN_NUMBER" dist/PerioVoice-AI.apk dist/PerioVoice-AI-web.html --target "$GITHUB_SHA" --latest \
-            --title "PerioVoice AI 1.0.$GITHUB_RUN_NUMBER" \
-            --notes "Download **PerioVoice-AI.apk** on your Android phone (8.0 or later) and open it to install. **PerioVoice-AI-web.html** is the web app: open it in Chrome."
-
   phone:
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -87,3 +79,18 @@ jobs:
           cd report && git init -q -b ci-report && git add -A
           git -c user.name=github-actions -c user.email=actions@github.com commit -qm "Test report for ${GITHUB_SHA::7}"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci-report
+
+  release:
+    needs: [build, phone]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: PerioVoice-AI }
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release create "v1.0.$GITHUB_RUN_NUMBER" dist/PerioVoice-AI.apk dist/PerioVoice-AI-web.html --target "$GITHUB_SHA" --latest \
+            --title "PerioVoice AI 1.0.$GITHUB_RUN_NUMBER" \
+            --notes "Download **PerioVoice-AI.apk** on your Android phone (8.0 or later) and open it to install. **PerioVoice-AI-web.html** is the web app: open it in Chrome."

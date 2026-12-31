@@ -33,7 +33,7 @@ class ChartScreen(private val a: MainActivity, private val wide: Boolean) {
     private var listening = false
 
     private val here = ui.text("", 23, bold = true)
-    private val name = ui.note("")
+    private val name = ui.text("", 13, k.mute)
     private val aspect = FrameLayout(a)
 
     private class Col(val box: LinearLayout, val label: TextView, val pd: TextView, val more: TextView, val flags: List<TextView>)
@@ -52,10 +52,10 @@ class ChartScreen(private val a: MainActivity, private val wide: Boolean) {
         val arrow = { t: String, d: String, go: () -> Unit -> ui.button(t, false, 22, go).apply { contentDescription = d; setPadding(0, 0, 0, 0) } }
         val title = ui.col(here, name)
         val where = ui.row().apply {
-            addView(arrow("‹", "Previous surface") { s.move(-1); moved() }, LinearLayout.LayoutParams(ui.dp(46), ui.dp(46)))
-            addView(title, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f).apply { leftMargin = ui.dp(10) })
-            addView(aspect, LinearLayout.LayoutParams(ui.dp(176), WRAP_CONTENT).apply { rightMargin = ui.dp(6) })
-            addView(arrow("›", "Next surface") { s.move(1); moved() }, LinearLayout.LayoutParams(ui.dp(46), ui.dp(46)))
+            addView(arrow("‹", "Previous surface") { s.move(-1); moved() }, LinearLayout.LayoutParams(ui.dp(40), ui.dp(46)))
+            addView(title, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f).apply { leftMargin = ui.dp(8) })
+            addView(aspect, LinearLayout.LayoutParams(ui.dp(152), WRAP_CONTENT).apply { rightMargin = ui.dp(6) })
+            addView(arrow("›", "Next surface") { s.move(1); moved() }, LinearLayout.LayoutParams(ui.dp(40), ui.dp(46)))
         }
         fun digit(n: Int) = key(n.toString(), false) { number(n) }
         val pad = ui.grid(7, listOf<View>(probe) + (1..5).map { digit(it) } + plus + rec + listOf(6, 7, 8, 9, 0).map { digit(it) } + undo, 5)
@@ -158,7 +158,7 @@ class ChartScreen(private val a: MainActivity, private val wide: Boolean) {
             "recession minus one zero one" to "Minus: margin above the CEJ", "recession / pocket" to "Switch what plain numbers mean", "bleeding mesial distal" to "Mark sites, or just “bleeding” for all three", "pus distal, plaque all" to "Mark pus or plaque",
             "clear bleeding" to "Remove marks", "furcation two" to "Add mesial or distal when needed", "mobility one, width four" to "Mobility; keratinised tissue", "missing, implant" to "Status of the current tooth",
             "correction distal five" to "Fix one site", "next, back, skip, undo, repeat" to "Move around", "yes, no, stop" to "Answer, or pause the mic")
-        val body = ui.col(ui.note("If a word is not recognised, try: cheek for buccal, palate or tongue for the inner side, fork for furcation, front for mesial, rear for distal."))
+        val body = ui.col(ui.note("If a word is not picked up, these mean the same: facial or cheek for buccal, palate or tongue for the inner side, fork for furcation, number for tooth."))
         for ((x, y) in list) body.addView(ui.col(ui.text(x, 16, bold = true), ui.note(y)).apply { setPadding(0, ui.dp(10), 0, 0) })
         ui.form("Voice commands", body, "Done") { null }
     }
@@ -190,7 +190,7 @@ class ChartScreen(private val a: MainActivity, private val wide: Boolean) {
         v.partial = { p -> if (listening) { heard.setTextColor(k.mute); heard.text = "… $p" } }
         v.heard = { t, c -> if (listening) hear(t, c) }
         v.failed = { m -> stop(m); heard.setTextColor(0xFFB3231A.toInt()) }
-        v.start(a.prefs.model) {
+        v.start {
             listening = true; a.screenOn(true); mic.contentDescription = "Stop listening"
             mic.background = ui.press(ui.box(Clinical.BLOOD, 32, k.soft, 5))
             heard.text = "Listening on this phone. Start with ${Teeth.label(s.tooth, a.prefs.universal)} ${Teeth.aspectName(s.tooth, s.aspect)}."

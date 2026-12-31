@@ -5,6 +5,8 @@ Voice-driven periodontal charting. Say "three two four, bleeding distal" and the
 - **Android app** (native Kotlin): speech recognition runs on the phone, with no internet permission at all.
 - **Web app** ([`web/index.html`](web/index.html)): one file, no server. Same chart, same rules, same backups.
 
+<p><img src="docs/chart.png" width="240" alt="Chart screen with six readings per tooth"> <img src="docs/mic.png" width="240" alt="Listening for readings"> <img src="docs/diagnosis.png" width="240" alt="Suggested stage and grade with reasons"></p>
+
 ## Install
 
 **Android 8.0 or later:** open [Releases](../../releases/latest) on the phone, download `PerioVoice-AI.apk`, open it, and allow installs from your browser when asked.
@@ -54,6 +56,20 @@ References: Tonetti, Greenwell and Kornman 2018, *J Periodontol* 89:S159; Papapa
 
 Readings of 10 mm or more, and anything heard with low confidence, are held until you say yes. An utterance with an unclear word changes nothing.
 
+### How well it hears
+
+Measured on 31 December 2026 with the packed speech model and grammar:
+
+| Test | Understood |
+|---|---|
+| Synthetic Indian English voices, commands and readings | 92% |
+| Synthetic US and other voices | 100% |
+| Real people, three single-digit recordings joined ([Speech Commands](https://arxiv.org/abs/1804.03209)) | 80% |
+
+No dentist, patient or clinic noise was involved. "Four" and "five" are the commonest mix-up, and short words can be dropped. That is why entries are read back, and why the app says "1 more" when a surface has only two readings. Keep read-back on, and check the chart before you rely on it. A headset microphone helps.
+
+The Indian English Vosk model was tried and left out: it understood 78% of the Indian-voice readings and 35% of the real recordings.
+
 ## Privacy
 
 - **Android:** charts are in an AES-256 encrypted SQLite database (SQLCipher). Its random key is wrapped by the Android Keystore. The app has no internet permission. Optional screen-lock on opening; screenshots are blocked by default.
@@ -63,7 +79,7 @@ Readings of 10 mm or more, and anything heard with low confidence, are held unti
 
 ## Build
 
-Every push to `main` runs the tests, builds the APK and publishes a release ([workflow](.github/workflows/build-apk.yml)). To build it yourself, open the folder in Android Studio, or run `./gradlew assembleRelease` with JDK 17 and the Android SDK.
+Every push to `main` runs the tests, builds the APK, uses it on an emulated phone, and publishes a release if all of that passes ([workflow](.github/workflows/build-apk.yml)). To build it yourself, open the folder in Android Studio, or run `./gradlew assembleRelease` with JDK 17 and the Android SDK.
 
 ### Before clinical use: your own signing key
 
@@ -81,4 +97,4 @@ Releases are signed with a **public test key** in `signing/`, so anyone could ma
 
 ## Third-party work
 
-[Vosk](https://alphacephei.com/vosk/) and its small English models (Apache 2.0), [SQLCipher](https://www.zetetic.net/sqlcipher/) Community Edition (© Zetetic LLC, BSD-style licence), [JNA](https://github.com/java-native-access/jna) (Apache 2.0 or LGPL 2.1), Hanken Grotesk (SIL Open Font License).
+[Vosk](https://alphacephei.com/vosk/) and its small US English model (Apache 2.0), [SQLCipher](https://www.zetetic.net/sqlcipher/) Community Edition (© Zetetic LLC, BSD-style licence), [JNA](https://github.com/java-native-access/jna) (Apache 2.0 or LGPL 2.1), Hanken Grotesk (SIL Open Font License).

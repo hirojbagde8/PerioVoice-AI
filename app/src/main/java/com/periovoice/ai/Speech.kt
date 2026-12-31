@@ -7,7 +7,6 @@ import android.os.Looper
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import com.periovoice.core.Json
-import com.periovoice.core.Vocab
 import java.io.IOException
 import java.util.Locale
 import org.vosk.Model
@@ -23,28 +22,26 @@ class Listener(private val c: Context) {
     var failed: (String) -> Unit = {}
     private var wanted: (() -> Unit)? = null
     private var model: Model? = null
-    private var loaded = ""
     private var service: SpeechService? = null
     private var recognizer: Recognizer? = null
     private var loading = false
+    private val grammar by lazy { c.assets.open("speech-grammar.json").bufferedReader().use { it.readText() } }
     val live get() = service != null
 
-    /** [name] is a folder in assets: model-en-in or model-en-us. */
-    fun start(name: String, ready: () -> Unit) {
+    fun start(ready: () -> Unit) {
         if (live) return
         wanted = ready
         if (loading) return
-        if (model != null && loaded == name) { begin(); return }
+        if (model != null) { begin(); return }
         loading = true
-        model?.close(); model = null
-        StorageService.unpack(c, name, "speech", { m: Model -> loading = false; model = m; loaded = name; begin() },
+        StorageService.unpack(c, "model-en-us", "speech", { m: Model -> loading = false; model = m; begin() },
             { e: IOException -> loading = false; failed("The speech model could not be opened: ${e.message}") })
     }
 
     private fun begin() {
         val ready = wanted ?: return // stopped while the model was loading
         try {
-            val r = Recognizer(model, RATE, Json.write(Vocab.GRAMMAR + "[unk]"))
+            val r = Recognizer(model, RATE, grammar)
             r.setWords(true)
             recognizer = r
             service = SpeechService(r, RATE).also { it.startListening(events) }

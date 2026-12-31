@@ -1,21 +1,21 @@
 package com.periovoice.core
 
 /**
- * The constrained dental vocabulary. The offline recogniser is only allowed to hear [GRAMMAR];
- * [WORDS] also maps common mis-hearings from open dictation (used by the web app) onto the same meanings.
+ * The constrained dental vocabulary. The offline recogniser may only hear the phrases in assets/speech-grammar.json
+ * (made by tools/make-grammar.js). [WORDS] also maps common mis-hearings onto the same meanings.
  */
 object Vocab {
     private val NUMBERS = listOf("zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
         "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen")
 
-    /** Words the offline recogniser listens for, by meaning. Several words per meaning cover gaps in a model's dictionary. */
+    /** The words to say, by meaning. */
     val SPOKEN = linkedMapOf(
-        "TOOTH" to listOf("tooth"),
+        "TOOTH" to listOf("tooth", "number"),
         "BUCCAL" to listOf("buccal", "facial", "cheek", "outer"),
         "ORAL" to listOf("palatal", "lingual", "palate", "tongue", "inner"),
-        "MESIAL" to listOf("mesial", "front"),
+        "MESIAL" to listOf("mesial"),
         "MID" to listOf("middle", "center"),
-        "DISTAL" to listOf("distal", "rear"),
+        "DISTAL" to listOf("distal"),
         "ALL" to listOf("all"),
         "PD" to listOf("pocket", "depth", "probing"),
         "REC" to listOf("recession", "margin"),
@@ -46,9 +46,9 @@ object Vocab {
         "ORAL" to "palette pallet palatial palatals linguel lingo", "MESIAL" to "medial mezial misial measial missile messial",
         "MID" to "mid centre central", "DISTAL" to "distil distill distel distall distale", "PD" to "pockets depths pd ppd",
         "REC" to "recessions receding", "MINUS" to "negative -", "WIDTH" to "keratinized keratinised", "BOP" to "bleed bleeds bop",
-        "SUP" to "puss", "PLQ" to "plaques plack", "FURC" to "furcations bifurcation vocation frication", "MOB" to "mobil",
+        "SUP" to "puss bus separation", "PLQ" to "plaques plack black", "FURC" to "furcations bifurcation vocation frication", "MOB" to "mobil",
         "UNDO" to "undue", "REPEAT" to "again", "FIX" to "corrections", "YES" to "yeah yep okay ok", "NO" to "nope not",
-        "STOP" to "paws", "FILL" to "the a is at on of please number mm millimeter millimeters millimetre millimetres reading readings stage")
+        "STOP" to "paws", "FILL" to "the a is at on of please mm millimeter millimeters millimetre millimetres reading readings stage")
 
     private val HEARD_NUMBERS = mapOf("oh" to 0, "won" to 1, "to" to 2, "too" to 2, "tree" to 3, "free" to 3, "for" to 4,
         "fore" to 4, "ate" to 8, "nein" to 9)
@@ -62,7 +62,9 @@ object Vocab {
         put("twenty", "#20"); put("thirty", "#30"); put("forty", "#40")
     }
 
-    val GRAMMAR: List<String> = SPOKEN.values.flatten() + NUMBERS + listOf("twenty", "thirty", "forty")
+    /** Sound-alikes for dental words that speech engines do not know. */
+    val ALIKE = listOf(Regex("\\b(me|knee|new) zeal\\b|\\bmessy (all|ill|old)\\b") to "mesial", Regex("\\b(for|four|five) occasions?\\b") to "furcation",
+        Regex("\\b(palate|pallet) (all|middle|tongue)\\b") to "palatal", Regex("\\blink (will|while)\\b|\\blink one$") to "lingual", Regex("\\b(this|just|does) still\\b") to "distal")
 }
 
 class VoiceOptions {
@@ -211,7 +213,9 @@ class VoiceSession(val exam: Exam, val opt: VoiceOptions) {
     }
 
     private fun tokens(text: String): List<String> {
-        val raw = text.lowercase().replace(Regex("[,.;:!?]+(?=\\s|$)"), " ").replace(Regex("(?<=\\d)[-–/](?=\\d)"), " ")
+        var low = text.lowercase().trim()
+        for ((a, b) in Vocab.ALIKE) low = low.replace(a, b)
+        val raw = low.replace(Regex("[,.;:!?]+(?=\\s|$)"), " ").replace(Regex("(?<=\\d)[-–/](?=\\d)"), " ")
             .replace(Regex("-(?=\\d)"), "minus ").trim().split(Regex("\\s+")).filter { it != "" }
         if (raw.all { it == "[unk]" }) return emptyList()
         val out = ArrayList<String>()
@@ -219,8 +223,11 @@ class VoiceSession(val exam: Exam, val opt: VoiceOptions) {
             if (w == "[unk]") throw Unclear("Part of that was unclear. Say it again.")
             if (w.all { it in '0'..'9' }) { digits(w, out); continue }
             val m = Vocab.WORDS[w] ?: throw Unclear("I don't know the word \"$w\".")
+            if (w == "number" && out.lastOrNull() == "TOOTH") continue
             if (m != "FILL") out.add(m)
         }
+        // "one two three" is sometimes heard as "one tooth three": a tooth needs two digits, so this can only be a 2.
+        if (!opt.universal) for (i in 1 until out.size - 1) if (out[i] == "TOOTH" && out[i - 1][0] == '#' && out[i + 1].length == 2 && out[i + 1][0] == '#' && (i + 2 >= out.size || out[i + 2][0] != '#')) out[i] = "#2"
         return out
     }
 

@@ -8,7 +8,7 @@ plugins {
 
 // ---- Offline speech models (Vosk, Apache 2.0), downloaded once and packed into the app ----
 val speechAssets = layout.buildDirectory.dir("speech-assets")
-val speechModels = mapOf("model-en-in" to "vosk-model-small-en-in-0.4", "model-en-us" to "vosk-model-small-en-us-0.15")
+val speechModels = mapOf("model-en-us" to "vosk-model-small-en-us-0.15")
 
 val fetchSpeechModels by tasks.registering {
     val out = speechAssets; val models = speechModels; val cache = rootProject.layout.projectDirectory.dir(".models")

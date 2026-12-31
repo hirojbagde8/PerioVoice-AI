@@ -49,6 +49,11 @@ class Ui(val c: Context, val k: Skin) {
 
     fun col(vararg v: View) = LinearLayout(c).apply { orientation = LinearLayout.VERTICAL; v.forEach { addView(it, it.layoutParams ?: LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT)) } }
     fun row(vararg v: View) = LinearLayout(c).apply { setGravity(Gravity.CENTER_VERTICAL); v.forEach { addView(it) } }
+    /** The app's tooth mark, with its voice bars in the theme colour. */
+    fun logo(size: Number) = android.widget.FrameLayout(c).apply {
+        for (id in intArrayOf(R.drawable.mark_tooth, R.drawable.mark_bars)) addView(android.widget.ImageView(c).apply { setImageResource(id); if (id == R.drawable.mark_bars) imageTintList = ColorStateList.valueOf(k.brand) }, android.widget.FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
+        layoutParams = LinearLayout.LayoutParams(dp(size), dp(size))
+    }
     fun gap(h: Number) = View(c).apply { layoutParams = LinearLayout.LayoutParams(MATCH_PARENT, dp(h)) }
 
     /** Children share the width, a gap apart; they wrap into rows of [per]. */
@@ -56,7 +61,7 @@ class Ui(val c: Context, val k: Skin) {
         items.chunked(per).forEachIndexed { n, r ->
             val line = LinearLayout(c)
             r.forEachIndexed { i, v -> line.addView(v, LinearLayout.LayoutParams(0, MATCH_PARENT, 1f).apply { if (i > 0) leftMargin = dp(space) }) }
-            repeat(per - r.size) { line.addView(View(c), LinearLayout.LayoutParams(0, 1, 1f).apply { leftMargin = dp(space) }) }
+            repeat(per - r.size) { line.addView(LinearLayout(c), LinearLayout.LayoutParams(0, MATCH_PARENT, 1f).apply { leftMargin = dp(space) }) }
             addView(line, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { if (n > 0) topMargin = dp(space) })
         }
     }

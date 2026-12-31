@@ -19,7 +19,6 @@ import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import android.view.WindowManager
 import android.widget.FrameLayout
 import android.widget.HorizontalScrollView
-import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.Toast
 import com.periovoice.core.Classifier
@@ -49,14 +48,13 @@ class Prefs(private val p: SharedPreferences) {
     var confirmAt: Int get() = p.getInt("confirmAt", 10); set(v) = set("confirmAt", v)
     var readback: String get() = s("readback", "full"); set(v) = set("readback", v)
     var rate: Float get() = p.getFloat("rate", 1.1f); set(v) = set("rate", v)
-    var model: String get() = s("model", "model-en-in"); set(v) = set("model", v)
     var clinic: String get() = s("clinic", ""); set(v) = set("clinic", v)
     var examiner: String get() = s("examiner", ""); set(v) = set("examiner", v)
     var lock: Boolean get() = p.getBoolean("lock", false); set(v) = set("lock", v)
     var secure: Boolean get() = p.getBoolean("secure", true); set(v) = set("secure", v)
     var last: String get() = s("last", ""); set(v) = set("last", v)
 
-    fun apply(o: VoiceOptions) { o.universal = universal; o.archSweep = archSweep; o.mesialFirst = mesialFirst; o.confirmAt = confirmAt }
+    fun apply(o: VoiceOptions) { o.universal = universal; o.archSweep = archSweep; o.mesialFirst = mesialFirst; o.confirmAt = confirmAt; o.minConf = 70 }
 }
 
 class MainActivity : Activity() {
@@ -102,7 +100,7 @@ class MainActivity : Activity() {
 
     private fun cover(message: String, button: String? = null, go: () -> Unit = {}) {
         ui = Ui(this, skin); window.statusBarColor = skin.brand
-        setContentView(ui.col(ImageView(this).apply { setImageResource(R.drawable.tooth) }, ui.text(message, 17, skin.onBrand).apply { gravity = Gravity.CENTER; setPadding(ui.dp(24), 0, ui.dp(24), ui.dp(24)) })
+        setContentView(ui.col(ui.logo(72).apply { (layoutParams as LinearLayout.LayoutParams).gravity = Gravity.CENTER_HORIZONTAL }, ui.gap(16), ui.text(message, 17, skin.onBrand).apply { gravity = Gravity.CENTER; setPadding(ui.dp(24), 0, ui.dp(24), ui.dp(24)) })
             .apply { setGravity(Gravity.CENTER); setBackgroundColor(skin.brand); fitsSystemWindows = true
                 if (button != null) addView(ui.button(button, false, go = go), LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT)) })
         chart = null
@@ -130,8 +128,7 @@ class MainActivity : Activity() {
         val wide = resources.configuration.screenWidthDp >= 700
         val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setBackgroundColor(0xFFFFFFFF.toInt()); fitsSystemWindows = true
             systemUiVisibility = 0x10 /* dark icons on the light navigation bar */ }
-        val name = ui.row(ImageView(this).apply { setImageResource(R.drawable.tooth); scaleX = 1.5f; scaleY = 1.5f }, ui.text("PerioVoice AI", 18, skin.onBrand, true))
-        (name.getChildAt(0).layoutParams as LinearLayout.LayoutParams).apply { width = ui.dp(38); height = ui.dp(38); rightMargin = ui.dp(4) }
+        val name = ui.row(ui.logo(30).apply { (layoutParams as LinearLayout.LayoutParams).rightMargin = ui.dp(8) }, ui.text("PerioVoice AI", 18, skin.onBrand, true))
         who = ui.col().apply { isClickable = true; isFocusable = true; setOnClickListener { go("patients") }; minimumHeight = ui.dp(44); setGravity(Gravity.CENTER_VERTICAL) }
         val tabs = LinearLayout(this)
         for ((id, label) in listOf("chart" to "Chart", "summary" to "Diagnosis", "patients" to "Patients", "settings" to "Settings")) {
@@ -144,7 +141,7 @@ class MainActivity : Activity() {
         val head = LinearLayout(this).apply { setBackgroundColor(skin.brand); setPadding(ui.dp(12), ui.dp(6), ui.dp(12), 0) }
         if (wide) {
             head.setGravity(Gravity.BOTTOM)
-            head.addView(name); head.addView(scroll, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f).apply { leftMargin = ui.dp(16) }); head.addView(who, LinearLayout.LayoutParams(ui.dp(260), WRAP_CONTENT))
+            head.addView(name); head.addView(scroll, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f).apply { leftMargin = ui.dp(16) }); head.addView(who, LinearLayout.LayoutParams(ui.dp(200), WRAP_CONTENT))
         } else {
             head.orientation = LinearLayout.VERTICAL
             head.addView(ui.row(name).apply { addView(who, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f)) }); head.addView(scroll)
