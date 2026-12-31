@@ -34,7 +34,8 @@ def nodes():
     return []
 def tap(text, last=False):
     for turn in range(8):
-        hit = [n for n in nodes() if text in (n.get("text"), n.get("content-desc")) or (n.get("text") or "").startswith(text)]
+        seen = nodes()
+        hit = [n for n in seen if text in (n.get("text"), n.get("content-desc"))] or [n for n in seen if len(text) > 2 and (n.get("text") or "").startswith(text)]
         if hit:
             a, b, c, d = map(int, re.findall(r"\d+", (hit[-1] if last else hit[0]).get("bounds"))); sh(f"input tap {(a + c) // 2} {(b + d) // 2}"); time.sleep(0.8); return True
         if turn > 1: sh("input swipe 540 1800 540 900 250")

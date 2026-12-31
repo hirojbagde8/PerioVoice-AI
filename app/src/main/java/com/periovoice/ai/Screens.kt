@@ -1,6 +1,5 @@
 package com.periovoice.ai
 
-import android.content.res.ColorStateList
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.InsetDrawable
 import android.graphics.drawable.LayerDrawable
@@ -176,7 +175,7 @@ class SettingsScreen(private val a: MainActivity) {
             val look = View(a).apply { background = split(mine.brand, mine.soft); layoutParams = LinearLayout.LayoutParams(MATCH_PARENT, ui.dp(28)) }
             val slider = SeekBar(a).apply { max = 359; progress = p.hue; contentDescription = "Colour"; setPadding(ui.dp(16), ui.dp(12), ui.dp(16), ui.dp(12)); splitTrack = false
                 progressDrawable = GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, IntArray(13) { Skin.own((it * 30).coerceAtMost(359), 0).brand }).apply { setCornerRadius(ui.dp(6).toFloat()); setSize(-1, ui.dp(12)) }
-                thumbTintList = ColorStateList.valueOf(a.skin.ink)
+                thumb = GradientDrawable().apply { shape = GradientDrawable.OVAL; setSize(ui.dp(30), ui.dp(30)); setColor(Skin.WHITE); setStroke(ui.dp(4), a.skin.ink) }; thumbOffset = 0
                 setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
                     override fun onProgressChanged(b: SeekBar?, v: Int, byUser: Boolean) { val k = Skin.own(v, p.depth); look.background = split(k.brand, k.soft); if (byUser) p.hue = v }
                     override fun onStartTrackingTouch(b: SeekBar?) {}
