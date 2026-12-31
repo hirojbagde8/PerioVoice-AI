@@ -7,7 +7,7 @@ Voice-driven periodontal charting. Say "three two four, bleeding distal" and the
 - **Android app** (native Kotlin): speech recognition runs on the phone, with no internet permission at all.
 - **Web app** ([`web/index.html`](web/index.html)): one file, no server. Same chart, same rules, same backups.
 
-<p><img src="docs/chart.png" width="240" alt="Chart screen with six readings per tooth"> <img src="docs/mic.png" width="240" alt="Listening for readings"> <img src="docs/diagnosis.png" width="240" alt="Suggested stage and grade with reasons"></p>
+<p><img src="docs/chart.png" width="240" alt="Chart screen with six readings per tooth"> <img src="docs/mic.png" width="240" alt="Listening for readings"> <img src="docs/diagnosis.png" width="240" alt="Suggested stage and grade with reasons"> <img src="docs/themes.png" width="240" alt="Theme settings with a colour slider"></p>
 
 ## Install
 
