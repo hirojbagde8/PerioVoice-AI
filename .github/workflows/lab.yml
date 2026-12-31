@@ -13,7 +13,7 @@ jobs:
       - run: |
           sudo apt-get install -y -q flite ffmpeg > /dev/null
           pip install -q vosk numpy
-          mkdir -p out && (python lab.py > out/lab.txt 2>&1 || true)
+          mkdir -p out && (python lab.py 2>&1 | grep -av "WARNING" > out/lab.txt || true)
           tail -c 3000 out/lab.txt
           cd out && git init -q -b voice-lab-report && git add -A && git -c user.name=github-actions -c user.email=actions@github.com commit -qm "Voice lab"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" voice-lab-report
